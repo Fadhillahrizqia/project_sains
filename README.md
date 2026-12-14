@@ -1,6 +1,6 @@
-# Chatbot Layanan Kemahasiswaan (RAG + Function Calling)
+# Sahabat Layanan: Chatbot Layanan Kemahasiswaan (RAG + Function Calling)
 
-Proyek UAS *AI Chatbot*. Chatbot berbasis LLM (Gemini) yang menjawab pertanyaan mahasiswa seputar layanan kemahasiswaan berdasarkan dokumen resmi (SOP, petunjuk teknis, pedoman, dan SK), lengkap dengan sumber jawabannya.
+Proyek UAS *AI Chatbot*. **Sahabat Layanan** adalah chatbot berbasis LLM (Gemini) yang menjawab pertanyaan mahasiswa seputar layanan kemahasiswaan berdasarkan dokumen resmi (SOP, petunjuk teknis, pedoman, dan SK), lengkap dengan sumber jawabannya.
 
 - **Domain:** Layanan Kemahasiswaan
 - **Pengguna:** mahasiswa aktif dan mahasiswa baru
