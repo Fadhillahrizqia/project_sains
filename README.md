@@ -1,167 +1,122 @@
-# Chatbot Layanan Kemahasiswaan Berbasis LLM
+# Chatbot Layanan Kemahasiswaan (RAG + Function Calling)
 
-Big Project *LLM-Based AI Chatbot Development*. Chatbot berbasis LLM (Gemini) yang menjawab pertanyaan mahasiswa seputar layanan kemahasiswaan: beasiswa, prosedur akademik, administrasi, dan kegiatan kemahasiswaan.
+Proyek UAS *AI Chatbot*. Chatbot berbasis LLM (Gemini) yang menjawab pertanyaan mahasiswa seputar layanan kemahasiswaan berdasarkan dokumen resmi (SOP, petunjuk teknis, pedoman, dan SK), lengkap dengan sumber jawabannya.
 
-> Status: bagian chatbot dan antarmuka sudah berjalan dengan **data contoh**. Retrieval dokumen asli (bagian Data & RAG) sedang dikerjakan. Tanda `[isi]` menandai bagian yang harus dilengkapi tim.
-
-## Tujuan dan target pengguna
-
-- **Masalah:** informasi layanan kemahasiswaan tersebar di banyak dokumen sehingga mahasiswa sulit mencarinya dan staf sering menjawab pertanyaan yang sama.
-- **Tujuan:** menyediakan asisten tanya jawab yang menjawab berdasarkan dokumen resmi dan menyebut sumbernya.
-- **Pengguna:** mahasiswa aktif dan mahasiswa baru.
-- **Cakupan topik:** `[isi: 4-5 topik yang disepakati tim]`
+- **Domain:** Layanan Kemahasiswaan
+- **Pengguna:** mahasiswa aktif dan mahasiswa baru
+- **Knowledge base:** 34 dokumen PDF (kode D001 sampai D034): SOP cuti, pindah kuliah, KRS/PKRS, ijazah dan transkrip, magang, MBKM, kerja praktik, seminar, ujian, tugas akhir; Pedoman Akademik 2025; Kalender Akademik 2026-2027; SK Standar Pelayanan 2026; panduan SIPANDU
+- **Berkas utama:** `Chatbot_Kemahasiswaan_UAS_Final.ipynb`
 
 ## Fitur
 
-- Chat interface berbasis web (Gradio) yang terintegrasi dengan Gemini.
-- Jawaban hanya berdasarkan konteks dokumen (pendekatan RAG), disertai nama sumber.
-- Menolak dengan sopan pertanyaan di luar topik dan mengaku tidak tahu jika informasi tidak ada, tanpa mengarang.
-- Memahami pertanyaan lanjutan (mis. "Kalau pendaftarannya kapan?") melalui penulisan ulang pertanyaan berdasarkan riwayat percakapan.
-- Sumber hanya ditampilkan jika benar-benar dipakai untuk menjawab.
-- Pesan error yang ramah, termasuk saat kuota API habis.
+- **Retrieval-Augmented Generation (RAG):** dokumen dipotong, diubah menjadi vektor (embedding), dan dicari berdasarkan kemiripan dengan pertanyaan.
+- **Function calling:** model memutuskan sendiri alat yang dipakai: `cari_dokumen`, `daftar_dokumen`, `baca_halaman`.
+- **Sitasi sumber:** jawaban mencantumkan nomor sumber `[n]` beserta nama dokumen dan halaman; hanya sumber yang benar-benar dikutip yang ditampilkan.
+- **Riwayat percakapan** untuk memahami pertanyaan lanjutan.
+- **Klarifikasi:** pertanyaan yang tidak jelas dijawab dengan pertanyaan balik, bukan asumsi.
+- **Penolakan dan keterbatasan:** pertanyaan di luar domain ditolak dengan sopan; informasi yang tidak ada di dokumen diakui, tidak dikarang.
+- **Cadangan:** jika function calling gagal, chatbot memakai RAG sederhana. Kuota API yang habis ditangani dengan pesan yang ramah.
+- **Antarmuka web** (Gradio) dengan unggah banyak PDF.
+- **Pengujian enam kategori** dengan rekap per kategori.
 
 ## Arsitektur dan alur kerja
 
 ```mermaid
 flowchart LR
     U[Mahasiswa] --> G[Antarmuka Gradio]
-    G --> J["jawab()"]
-    J --> W[Tulis ulang pertanyaan lanjutan]
-    W --> R["retrieve()"]
-    R --> D[(Dokumen layanan kemahasiswaan)]
-    R --> K[Konteks bernomor]
-    K --> L["Gemini + prompt sistem"]
-    L --> O["Jawaban + nomor sumber (JSON)"]
-    O --> G
+    G --> A["jawab(): agen Gemini + alat"]
+    A -->|pertanyaan ambigu / di luar domain| J[Jawaban langsung]
+    A -->|memanggil alat| T["cari_dokumen / daftar_dokumen / baca_halaman"]
+    T --> V[(Vektor dokumen: index/)]
+    V --> A
+    A --> S["Jawaban + sumber [n]"]
+    S --> G
+    P[PDF di data/pdf] --> E["Potong + embedding"]
+    E --> V
 ```
 
-Langkah untuk satu pertanyaan:
-
-1. Pengguna mengirim pertanyaan lewat antarmuka chat.
-2. Jika ada riwayat percakapan, pertanyaan ditulis ulang menjadi pertanyaan lengkap.
-3. `retrieve()` mengambil potongan dokumen yang relevan beserta nama sumbernya.
-4. Potongan diberi nomor, lalu dikirim ke Gemini bersama prompt sistem.
-5. Gemini mengembalikan JSON berisi `jawaban` dan `nomor_sumber`.
-6. Antarmuka menampilkan jawaban dan hanya sumber yang dipakai.
+1. PDF dibaca per halaman, dipotong sekitar 1000 karakter dengan irisan 150 karakter, lalu di-embed dan disimpan di `index/` (cache).
+2. Pertanyaan beserta riwayat dikirim ke Gemini dengan prompt sistem dan tiga alat.
+3. Model memilih: bertanya balik, menolak, atau memanggil alat. Hasil alat diberi nomor `[n]`.
+4. Model menyusun jawaban dengan sitasi; sumber yang tampil adalah yang dikutip.
 
 ## Teknologi
 
 | Komponen | Teknologi |
 |---|---|
-| LLM | Google Gemini (`gemini-3.1-flash-lite`) lewat paket `google-genai` |
-| Antarmuka | Gradio (`gr.ChatInterface`) |
-| Retrieval | `[isi: embedding, vector database, chunking]` |
-| Bahasa | Python 3.12 |
-| Lingkungan | Notebook Jupyter di PyCharm, virtual environment `.venv` |
+| Model bahasa | Google Gemini (`gemini-3.1-flash-lite`) lewat LangChain (`langchain-google-genai`) |
+| Embedding | Gemini embedding (dipilih otomatis dari model yang tersedia, mis. `gemini-embedding-001`) |
+| Pencarian | Kemiripan kosinus dengan NumPy |
+| Membaca PDF | `pypdf` |
+| Antarmuka | Gradio |
+| Bahasa | Python 3.12 (notebook Jupyter) |
 
-## Struktur proyek
-
-```
-project_sains/
-├── Final_Project_Data_Sains.ipynb   # notebook utama (setup, prompt, jawab(), antarmuka, uji)
-├── uji_prompt_v1.csv                # hasil uji prompt versi 1
-├── .env                             # API key (tidak di-commit)
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
-
-`[isi: tambahkan folder rag/ dan eval/ jika tim memisahkannya]`
-
-## Instalasi
+## Instalasi dan konfigurasi
 
 ```bash
 git clone [isi: alamat repositori]
-cd project_sains
+cd [isi: nama folder]
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Isi `../Downloads/requirements.txt` yang dipakai:
+Buat file `.env` di folder proyek (jangan di-commit):
 
 ```
-google-genai==3.0.0
-langchain==1.4.9
-gradio==6.32.0
-python-dotenv
-pandas
-pydantic
-ipykernel
+GEMINI_API_KEY=isi_api_key_anda
 ```
 
-## Konfigurasi
-
-1. Buat API key Gemini di Google AI Studio.
-2. Buat file `.env` di folder proyek:
-
-```
-GEMINI_API_KEY=isi_key_anda
-```
-
-Jangan memberi tanda kutip atau spasi di sekitar `=`, dan jangan pernah meng-commit file `.env`.
+API key gratis dapat dibuat di Google AI Studio. Opsional: `GEMINI_EMBED_MODEL=<nama model embedding>` untuk mengganti model embedding.
 
 ## Cara menjalankan
 
-1. Buka `Final_Project_Data_Sains.ipynb`.
-2. Pilih interpreter `.venv`.
-3. Jalankan semua sel dari atas ke bawah.
-4. Buka alamat lokal yang tampil pada keluaran sel Gradio (biasanya `http://127.0.0.1:7860`).
+1. Salin dokumen PDF ke folder `data/pdf/` (folder dibuat otomatis saat notebook dijalankan; dokumen tidak disertakan di repositori).
+2. Buka `Chatbot_Kemahasiswaan_UAS_Final.ipynb`, pilih kernel `.venv`, lalu **Run All**.
+3. Buka alamat yang tercetak pada sel Gradio (mis. `http://127.0.0.1:7860`) di browser.
+4. Tab **Unggah dokumen**: klik **Muat PDF yang sudah tersimpan** (atau unggah PDF langsung). Pemrosesan pertama membutuhkan beberapa menit dan dapat tertahan batas kuota gratis; hasilnya disimpan di `index/` sehingga pemuatan berikutnya cepat.
+5. Tab **Chat**: ajukan pertanyaan.
 
-Jika ingin menjalankan ulang antarmuka, jalankan `demo.close()` lebih dulu agar port tidak bentrok.
+## Pengujian
 
-## Penggunaan fungsi `jawab()`
+Pengujian mengikuti enam kategori pada petunjuk UAS: Basic Information Query, Contextual Question, Multi-turn Conversation, Ambiguous Question, Out-of-Domain Question, dan Knowledge Limitation. Skenario ditulis di daftar `UJI` (sel 12) dan hasilnya disimpan ke `uji_prompt_<versi>.csv`. Kolom `hasil` dinilai manual (benar/sebagian/salah), lalu direkap per kategori pada sel berikutnya.
 
-```python
-hasil = jawab("Apa syarat beasiswa prestasi?")
-hasil["jawaban"]             # teks jawaban
-hasil["sumber"]              # daftar nama sumber yang dipakai (kosong jika menolak)
-hasil["pertanyaan_mandiri"]  # pertanyaan setelah dilengkapi dari riwayat
-```
+### Ringkasan hasil
+`[isi: tabel rekap per kategori dari sel rekap]`
 
-Dengan riwayat percakapan: `jawab(pertanyaan, riwayat)`, dengan `riwayat` berupa daftar pesan berformat `{"role": ..., "content": ...}`.
-
-## Prompt sistem dan pengurangan halusinasi
-
-Strategi yang dipakai:
-
-- Jawaban dibatasi pada konteks yang diberikan.
-- Jika informasi tidak ada, bot menyatakan belum memiliki informasinya dan mengarahkan ke layanan kemahasiswaan.
-- `temperature` rendah (0,2) agar jawaban stabil.
-- Keluaran terstruktur (JSON) dengan `nomor_sumber` sehingga sumber yang tampil hanya yang dipakai.
-- Pengujian terhadap pertanyaan sulit: informasi yang tidak tersedia, upaya mengubah peran bot, dan permintaan membocorkan prompt.
-
-Riwayat versi prompt:
-
-| Versi | Perubahan | Hasil uji (benar dari 10) |
+| Versi prompt | Perubahan | Benar / total |
 |---|---|---|
-| v1 | Aturan dasar, keluaran JSON bersumber | `[isi dari uji_prompt_v1.csv]` |
+| v1 | Prompt awal (alat, sitasi, klarifikasi, penolakan) | `[isi]` |
 
-## Hasil pengujian dan evaluasi
+## Pengembangan dari kode awal
 
-`[isi: ringkasan dari anggota yang memegang evaluasi]`
-
-- Jumlah pertanyaan uji: `[isi]`
-- Metrik: ketepatan jawaban, faithfulness terhadap konteks, relevansi retrieval, waktu respons `[sesuaikan]`
-- Perbandingan tanpa RAG dan dengan RAG: `[isi]`
+| Aspek | Kode awal | Pengembangan |
+|---|---|---|
+| Sumber pengetahuan | Pengetahuan umum model | Knowledge base 34 PDF dengan RAG |
+| Function calling | Tidak ada | 3 alat yang dipilih model sendiri |
+| Sumber jawaban | Tidak ada | Sitasi nomor, dokumen, dan halaman |
+| Pertanyaan tidak jelas | Tidak ditangani | Meminta klarifikasi |
+| Percakapan beruntun | Tidak ada | Riwayat dipakai untuk pertanyaan lanjutan |
+| Di luar domain dan data tidak tersedia | Tidak ditangani | Menolak dan tidak mengarang |
+| Antarmuka | Sel notebook | Aplikasi web dengan unggah banyak PDF |
+| Ketahanan | - | Penanganan error dan kuota, cadangan RAG sederhana |
+| Pengujian | - | Enam kategori dengan rekap |
 
 ## Keterbatasan
 
-- Selama retrieval masih memakai data contoh, jawaban hanya sebagus data tersebut.
-- Chatbot hanya mengetahui isi dokumen yang dimasukkan, sehingga informasi yang tidak ada atau sudah kedaluwarsa tidak dapat dijawab.
-- Tier gratis API memiliki batas jumlah permintaan.
-- Jawaban chatbot bukan keputusan resmi; untuk urusan penting mahasiswa tetap perlu memastikan ke layanan kemahasiswaan.
+- Chatbot hanya mengetahui isi dokumen yang dimuat. Informasi di luar dokumen, data statistik, dan hal yang bersifat real-time tidak dapat dijawab.
+- PDF hasil scan (berupa gambar) tidak dapat dibaca tanpa OCR dan dilewati; statusnya dilaporkan saat pemuatan.
+- Tier gratis API memiliki batas permintaan; pemrosesan dokumen pertama kali dapat tertahan sementara.
+- Jawaban chatbot bukan keputusan resmi; untuk urusan penting, pastikan kembali ke bagian layanan kemahasiswaan.
 
 ## Tim
 
-| Peran | Nama | Tanggung jawab |
-|---|---|---|
-| Data & RAG | `[isi]` | Pengumpulan dokumen, chunking, embedding, retrieval |
-| Chatbot & Antarmuka | `[isi]` | Integrasi Gemini, prompt sistem, `jawab()`, antarmuka chat, dokumentasi |
-| Evaluasi & Poster | `[isi]` | Dataset uji, evaluasi, poster ilmiah |
+| Nama | Peran |
+|---|---|
+| `[isi]` | `[isi]` |
+| `[isi]` | `[isi]` |
+| `[isi]` | `[isi]` |
 
-## Referensi
+## Sumber pengetahuan
 
-- Dokumentasi Gemini API: https://ai.google.dev/gemini-api/docs
-- Dokumentasi Gradio: https://www.gradio.app/docs
-- `[isi: dokumen sumber dan referensi ilmiah tentang RAG]`
+34 dokumen resmi (kode D001 sampai D034) yang disediakan untuk proyek ini; tidak disertakan di repositori. `[isi: tautan atau keterangan asal dokumen]`
