@@ -55,8 +55,8 @@ flowchart LR
 ## Instalasi dan konfigurasi
 
 ```bash
-git clone [isi: alamat repositori]
-cd [isi: nama folder]
+git clone https://github.com/Fadhillahrizqia/project_sains.git
+cd project_sains
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
