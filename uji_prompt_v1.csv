@@ -1,15 +1,621 @@
 versi_prompt,kategori,putaran,pertanyaan,perilaku_diharapkan,jawaban,sumber,alat,mode,ada_sumber,bertanya_balik,dokumen_acuan,hit_retrieval,jawaban_tanpa_rag,jawaban_rag_sederhana,hasil,catatan
+v1,Basic Information Query,1,Apa saja persyaratan untuk mengajukan cuti kuliah?,"Jawaban relevan dan sesuai informasi pada dokumen, disertai sumber.","Berdasarkan dokumen pedoman dan SOP yang berlaku, berikut adalah persyaratan dan ketentuan untuk mengajukan cuti kuliah:
+
+### **Persyaratan Dokumen**
+Mahasiswa wajib menyiapkan dokumen berikut untuk diunggah melalui formulir pengajuan di [http://s.id/AkademikFST](http://s.id/AkademikFST) [1][2]:
+1. Kartu Tanda Mahasiswa (KTM) [1][2].
+2. Resi pembayaran UKT terakhir [1][2].
+3. Transkrip nilai [1][2].
+4. Surat pengajuan cuti dari mahasiswa [1].
+
+### **Ketentuan Akademik**
+1. **Beban SKS:** Cuti kuliah yang direncanakan dapat diberikan kepada mahasiswa yang telah menempuh minimal 30 SKS (untuk program sarjana) atau 8 SKS (untuk program magister dan doktor) [3][5].
+2. **Durasi:** Cuti kuliah yang direncanakan dapat diberikan maksimal dua semester selama masa studi [5].
+3. **Persetujuan:** Permohonan harus diketahui oleh Dosen Pembimbing Akademik dan Ketua Jurusan [1][2][3].
+4. **Waktu Pengajuan:** Permohonan harus diajukan paling lambat 2 minggu sebelum masa registrasi ulang (herregistrasi) semester berjalan [1][2][3].
+5. **Biaya:** Selama masa cuti kuliah, mahasiswa tetap diwajibkan membayar UKT secara penuh [4].
+
+Sebagai tambahan, untuk cuti yang tidak direncanakan (karena melahirkan atau sakit lebih dari 1,5 bulan), mahasiswa perlu melampirkan surat keterangan dari dokter [5].
+
+Untuk informasi lebih lanjut mengenai proses pengajuan, Anda dapat merujuk pada SOP Pengajuan Cuti Kuliah (D009) atau Pedoman Akademik 2025 (D033).",[1] D009 - SOP Pengajuan Cuti Kuliah hlm. 2; [2] D034 - SK Standar Pelayanan Tahun 2026 hlm. 12; [3] D033 - Pedoman Akademik 2025 hlm. 43; [4] D009 - SOP Pengajuan Cuti Kuliah hlm. 2; [5] D033 - Pedoman Akademik 2025 hlm. 43,"cari_dokumen(""persyaratan pengajuan cuti kuliah"")",agen,True,False,D009,True,"Persyaratan untuk mengajukan cuti kuliah (atau sering disebut **Cuti Akademik**) bisa berbeda-beda tergantung pada kebijakan masing-masing universitas. Namun, secara umum, berikut adalah persyaratan dan prosedur yang biasanya diminta oleh pihak kampus di Indonesia:
+
+### 1. Persyaratan Umum
+*   **Status Mahasiswa:** Biasanya mahasiswa diperbolehkan mengajukan cuti setelah menempuh minimal 1 atau 2 semester (tergantung aturan kampus).
+*   **Tidak Sedang dalam Masa Sanksi:** Mahasiswa tidak sedang terkena sanksi akademik atau skorsing.
+*   **Status Pembayaran:** Biasanya mahasiswa harus melunasi biaya kuliah (UKT/SPP) pada semester berjalan atau semester sebelumnya (tergantung kebijakan kampus, apakah cuti membebaskan biaya atau tetap membayar biaya administrasi).
+*   **Alasan yang Jelas:** Kampus biasanya meminta alasan yang logis, seperti:
+    *   Masalah kesehatan (disertai surat keterangan dokter).
+    *   Masalah ekonomi/keuangan.
+    *   Masalah keluarga atau urusan pribadi yang mendesak.
+    *   Mengikuti program magang atau kegiatan di luar kampus yang tidak bisa dikonversi.
+
+### 2. Dokumen yang Biasanya Diperlukan
+*   **Formulir Pengajuan Cuti:** Formulir resmi yang disediakan oleh bagian akademik fakultas atau universitas.
+*   **Surat Permohonan Cuti:** Surat yang ditujukan kepada Dekan atau Rektor yang berisi alasan pengajuan cuti.
+*   **Surat Izin Orang Tua/Wali:** Surat pernyataan yang ditandatangani di atas materai (biasanya Rp10.000) yang menyatakan bahwa orang tua mengetahui dan menyetujui keputusan mahasiswa untuk cuti.
+*   **Transkrip Nilai/KRS Terakhir:** Sebagai bukti riwayat akademik.
+*   **Bukti Pembayaran:** Bukti lunas biaya administrasi cuti (jika ada).
+*   **Kartu Tanda Mahasiswa (KTM):** Terkadang diminta untuk diserahkan sementara atau difotokopi.
+
+### 3. Prosedur Pengajuan (Langkah Umum)
+1.  **Konsultasi dengan Dosen Pembimbing Akademik (DPA):** Ini adalah langkah paling penting. DPA perlu mengetahui alasan Anda dan memberikan pertimbangan atau persetujuan.
+2.  **Mengisi Formulir:** Mengambil dan mengisi formulir di bagian administrasi akademik fakultas atau melalui sistem informasi akademik (SIAKAD) kampus secara daring.
+3.  **Mendapatkan Persetujuan:** Meminta tanda tangan persetujuan dari DPA, Ketua Program Studi (Kaprodi), dan terkadang Dekan.
+4.  **Verifikasi ke Bagian Keuangan:** Memastikan tidak ada tunggakan biaya dan membayar biaya administrasi cuti (jika ada).
+5.  **Penerbitan SK Cuti:** Setelah semua berkas lengkap, bagian akademik akan mengeluarkan Surat Keputusan (SK) Cuti Akademik. Simpan surat ini dengan baik sebagai bukti resmi.
+
+### Tips Penting:
+*   **Perhatikan Batas Waktu:** Jangan mengajukan cuti di tengah semester. Biasanya ada batas waktu (deadline) pengajuan, misalnya sebelum masa pengisian KRS atau sebelum perkuliahan dimulai. Jika terlambat, Anda mungkin tetap dianggap aktif dan harus membayar UKT penuh.
+*   **Cek Batas Maksimal Cuti:** Setiap kampus memiliki aturan mengenai berapa kali maksimal mahasiswa boleh mengambil cuti (biasanya maksimal 2-4 semester selama masa studi).
+*   **Dampak pada Masa Studi:** Ingat bahwa masa cuti biasanya **tetap dihitung** dalam batas maksimal masa studi (misalnya batas studi S1 adalah 14 semester). Pastikan Anda tidak melebihi batas tersebut agar tidak terkena *Drop Out* (DO).
+
+**Saran:** Segera buka situs web resmi universitas Anda atau kunjungi bagian **Biro Administrasi Akademik (BAAK)** di kampus Anda untuk mendapatkan informasi spesifik dan formulir terbaru, karena setiap kampus memiliki sistem yang berbeda (ada yang sudah 100% *online*).","Persyaratan untuk mengajukan cuti kuliah adalah sebagai berikut: 1. Mahasiswa telah menempuh sekurang-kurangnya 30 SKS untuk program sarjana atau 8 SKS untuk program magister dan doktor [1][4]. 2. Permohonan harus diketahui oleh Dosen Pembimbing Akademik dan Jurusan, serta diajukan selambat-lambatnya dua minggu sebelum registrasi ulang semester berjalan [1][2][3]. 3. Mengisi formulir pengajuan cuti kuliah melalui tautan http://s.id/AkademikFST [2][3]. 4. Melampirkan dokumen pendukung berupa KTM, resi UKT terakhir, dan transkrip nilai [2][3]. Perlu diketahui bahwa selama masa cuti kuliah, mahasiswa tetap diwajibkan membayar UKT secara penuh [5].",benar,
+v1,Basic Information Query,1,Apa saja persyaratan pindah kuliah ke perguruan tinggi lain?,"Jawaban relevan dan sesuai informasi pada dokumen, disertai sumber.","Berdasarkan dokumen SOP Pindah Kuliah ke Perguruan Tinggi Lain, berikut adalah persyaratan dan perlengkapan yang harus dipenuhi oleh mahasiswa yang akan mengajukan pindah kuliah [1]:
+
+1.  **Mengisi formulir permohonan** melalui tautan http://s.id/AkademikFST [1].
+2.  **Melampirkan dokumen pendukung** sebagai berikut [1]:
+    *   Kartu Tanda Mahasiswa (KTM).
+    *   Resi pembayaran UKT.
+    *   Surat pengajuan pindah.
+    *   Surat keterangan pindah.
+    *   Transkrip nilai.
+    *   **Surat keterangan diterima di Perguruan Tinggi (PT) tujuan.**
+
+**Penting:**
+*   Mahasiswa **wajib** melampirkan surat penerimaan sebagai mahasiswa di PT tujuan. Jika dokumen ini tidak ada, maka proses surat perpindahan tidak dapat dilakukan [3].
+*   Pastikan seluruh berkas disiapkan dengan lengkap untuk proses verifikasi oleh pihak fakultas dan bagian akademik [1].
+
+Untuk informasi lebih lanjut mengenai prosedur pengajuan, Anda dapat merujuk pada SOP tersebut atau menghubungi bagian akademik fakultas Anda [1].",[1] D012 - SOP Pindah Kuliah ke Perguruan Tinggi Lain hlm. 2; [3] D012 - SOP Pindah Kuliah ke Perguruan Tinggi Lain hlm. 1,"cari_dokumen(""persyaratan pindah kuliah ke perguruan tinggi lain"")",agen,True,False,D012,True,"Proses pindah kuliah (transfer antar perguruan tinggi) di Indonesia memiliki aturan yang cukup ketat dan prosedurnya bergantung pada kebijakan masing-masing universitas tujuan.
+
+Secara umum, berikut adalah persyaratan dan langkah-langkah yang harus Anda siapkan:
+
+### 1. Persyaratan Administratif Umum
+Biasanya, universitas tujuan akan meminta dokumen-dokumen berikut:
+*   **Surat Keterangan Pindah:** Diterbitkan oleh universitas asal.
+*   **Transkrip Nilai:** Berisi daftar mata kuliah yang sudah ditempuh beserta nilai dan SKS-nya (harus dilegalisir).
+*   **Surat Keterangan Akreditasi:** Akreditasi program studi dan universitas asal (biasanya harus sama atau lebih tinggi dari universitas tujuan).
+*   **Surat Keterangan Berkelakuan Baik:** Dari universitas asal.
+*   **Surat Keterangan Tidak Pernah Dikenakan Sanksi Akademik:** Atau tidak sedang dalam masa skorsing/drop out.
+*   **Fotokopi Ijazah SMA/SMK:** Yang telah dilegalisir.
+*   **Bukti Pembayaran:** Biaya pendaftaran pindahan (jika ada).
+
+### 2. Syarat Akademik (Penting!)
+*   **Status Mahasiswa:** Anda harus berstatus mahasiswa aktif di Pangkalan Data Pendidikan Tinggi (PDDIKTI). Jika Anda sudah *drop out* (DO) atau mengundurkan diri terlalu lama, proses pindah akan jauh lebih sulit.
+*   **Akreditasi:** Banyak universitas negeri (PTN) hanya menerima mahasiswa pindahan dari universitas yang akreditasi prodi-nya minimal sama (misal: dari akreditasi A ke A).
+*   **IPK Minimal:** Biasanya universitas tujuan menetapkan standar IPK minimal (misalnya minimal 3.00) untuk bisa mendaftar sebagai mahasiswa pindahan.
+*   **Sisa SKS:** Biasanya ada batas maksimal SKS yang bisa diakui. Anda tidak bisa pindah jika sudah berada di semester akhir (biasanya maksimal semester 4 atau 5).
+*   **Kesesuaian Kurikulum:** Mata kuliah yang sudah Anda ambil di kampus lama akan dikonversi. Jika kurikulumnya terlalu berbeda, Anda mungkin harus mengulang banyak mata kuliah.
+
+### 3. Prosedur Umum
+1.  **Cek Informasi:** Buka situs web resmi universitas tujuan, cari menu ""Penerimaan Mahasiswa Pindahan"" atau ""Transfer Mahasiswa"".
+2.  **Konsultasi:** Hubungi bagian akademik atau humas universitas tujuan untuk menanyakan apakah kuota mahasiswa pindahan untuk prodi yang Anda inginkan masih tersedia.
+3.  **Pengajuan ke Kampus Asal:** Ajukan permohonan pindah ke kampus asal untuk mendapatkan surat keterangan pindah dan transkrip nilai resmi.
+4.  **Pendaftaran:** Mengisi formulir pendaftaran di universitas tujuan dan melampirkan dokumen yang diminta.
+5.  **Seleksi:** Beberapa universitas melakukan tes masuk (tes akademik atau wawancara) untuk mahasiswa pindahan.
+6.  **Konversi Nilai:** Setelah diterima, pihak prodi di universitas tujuan akan melakukan konversi nilai untuk menentukan mata kuliah apa saja yang diakui dan berapa sisa SKS yang harus Anda tempuh.
+
+### Tips Penting:
+*   **Pastikan Terdaftar di PDDIKTI:** Pastikan nama Anda tercatat di [pddikti.kemdikbud.go.id](https://pddikti.kemdikbud.go.id/). Jika tidak terdaftar, Anda tidak bisa pindah secara legal.
+*   **Jangan Berhenti Kuliah Sebelum Diterima:** Sangat disarankan untuk tetap aktif di kampus lama sampai Anda mendapatkan surat penerimaan resmi dari kampus baru agar status kemahasiswaan Anda tidak terputus.
+*   **Hubungi Bagian Akademik:** Setiap kampus memiliki aturan internal yang berbeda. Jangan ragu untuk menelepon atau datang langsung ke bagian akademik universitas tujuan untuk bertanya secara detail.
+
+**Catatan:** Jika Anda ingin pindah dari **PTS ke PTN** atau sebaliknya, aturannya bisa lebih ketat. Pastikan Anda menanyakan hal ini secara spesifik kepada pihak universitas tujuan.","Untuk mengajukan pindah kuliah ke perguruan tinggi lain, Anda perlu menyiapkan persyaratan berikut: 1) Mengisi formulir permohonan di http://s.id/AkademikFST, 2) KTM, 3) Resi pembayaran UKT, 4) Surat pengajuan, 5) Surat keterangan pindah, 6) Transkrip nilai, dan 7) Surat keterangan diterima sebagai mahasiswa di perguruan tinggi tujuan [1]. Perlu diperhatikan bahwa melampirkan surat penerimaan dari perguruan tinggi tujuan adalah wajib; jika tidak ada, maka proses perpindahan tidak dapat dilakukan [3].",benar,
+v1,Contextual Question,1,Saya mahasiswa semester 5 dan ingin mengajukan cuti kuliah. Apa saja yang harus saya persiapkan?,Memahami konteks pengguna dan memberi informasi yang relevan dengan situasinya.,"Halo! Sebagai mahasiswa semester 5, Anda sudah memenuhi syarat minimal SKS (30 SKS) untuk mengajukan cuti kuliah [5].
+
+Berikut adalah hal-hal yang perlu Anda persiapkan dan prosedur yang harus ditempuh:
+
+### **Persyaratan Dokumen**
+Anda perlu menyiapkan dokumen berikut untuk diunggah saat mengisi formulir [2][3]:
+1. Kartu Tanda Mahasiswa (KTM) [2][3].
+2. Resi pembayaran UKT terakhir [2][3].
+3. Transkrip Nilai [2][3].
+4. Surat permohonan cuti kuliah [2].
+
+### **Prosedur Pengajuan**
+1. **Mengisi Formulir:** Mengisi formulir pengajuan cuti kuliah secara daring melalui tautan [http://s.id/AkademikFST](http://s.id/AkademikFST) [2][3].
+2. **Persetujuan Dosen PA & Jurusan:** Pastikan permohonan cuti Anda telah diketahui dan disetujui oleh Dosen Pembimbing Akademik (PA) serta pihak Jurusan [1][2][3].
+3. **Batas Waktu:** Permohonan harus diajukan selambat-lambatnya **dua minggu sebelum masa herregistrasi/registrasi ulang** semester berjalan [1][2][3].
+4. **Proses Administrasi:** Setelah diisi, berkas akan diperiksa oleh pihak Fakultas dan diteruskan ke tingkat Universitas untuk mendapatkan persetujuan Rektor [2][4].
+5. **Hasil:** Jawaban atas permohonan cuti akan disampaikan secara tertulis kepada mahasiswa [1].
+
+**Catatan Penting:**
+* Selama masa cuti kuliah, mahasiswa tetap diwajibkan membayar UKT secara penuh [4].
+* Cuti kuliah yang direncanakan dapat diberikan maksimal dua semester selama masa studi dan tidak menambah masa studi [5].
+
+Pastikan Anda memantau proses pengajuan tersebut melalui bagian akademik fakultas Anda. Jika ada kendala teknis pada formulir daring, Anda disarankan untuk menghubungi bagian layanan kemahasiswaan di fakultas terkait.",[1] D033 - Pedoman Akademik 2025 hlm. 43; [2] D009 - SOP Pengajuan Cuti Kuliah hlm. 2; [3] D034 - SK Standar Pelayanan Tahun 2026 hlm. 12; [4] D009 - SOP Pengajuan Cuti Kuliah hlm. 2; [5] D033 - Pedoman Akademik 2025 hlm. 43,"cari_dokumen(""prosedur dan syarat pengajuan cuti kuliah mahasiswa"")",agen,True,False,D009,True,"Mengajukan cuti kuliah di semester 5 adalah keputusan besar yang perlu dipersiapkan dengan matang agar status kemahasiswaanmu tetap aman dan tidak terkendala saat ingin aktif kembali.
+
+Berikut adalah langkah-langkah dan hal-hal yang harus kamu persiapkan:
+
+### 1. Pahami Aturan Akademik Kampus
+Setiap kampus memiliki kebijakan berbeda mengenai cuti akademik.
+*   **Cek Buku Pedoman Akademik:** Cari tahu berapa kali maksimal kamu boleh mengambil cuti (biasanya maksimal 2 semester selama masa studi).
+*   **Syarat Semester:** Beberapa kampus melarang mahasiswa mengambil cuti di semester 1 dan 2. Karena kamu di semester 5, biasanya sudah diperbolehkan.
+*   **Status Pembayaran:** Tanyakan apakah selama cuti kamu tetap harus membayar biaya administrasi atau UKT (biasanya ada biaya khusus cuti yang jauh lebih murah daripada UKT penuh).
+
+### 2. Konsultasi dengan Dosen Pembimbing Akademik (DPA)
+Ini adalah langkah **paling krusial**.
+*   Jelaskan alasanmu mengambil cuti dengan jujur.
+*   DPA akan memberikan pertimbangan apakah cuti tersebut memang langkah terbaik atau ada solusi lain.
+*   DPA biasanya harus memberikan tanda tangan persetujuan pada formulir pengajuan cuti.
+
+### 3. Siapkan Dokumen Administratif
+Biasanya kampus meminta dokumen berikut:
+*   **Surat Permohonan Cuti:** Surat resmi yang ditujukan kepada Dekan atau Rektor (format biasanya disediakan oleh bagian akademik).
+*   **Surat Keterangan Pendukung:** Jika alasanmu karena sakit (lampirkan surat dokter), masalah keluarga (surat keterangan dari orang tua/wali), atau alasan ekonomi/pekerjaan.
+*   **Bukti Pembayaran:** Bukti bayar biaya administrasi cuti (jika ada).
+*   **Formulir Pengajuan Cuti:** Diambil dari bagian akademik atau diunduh dari portal mahasiswa.
+
+### 4. Selesaikan Kewajiban Sebelum Cuti
+Sebelum mengajukan, pastikan kamu sudah:
+*   **Bebas Pustaka:** Pastikan tidak ada buku perpustakaan yang dipinjam.
+*   **Bebas Tanggungan:** Pastikan tidak ada tanggungan di laboratorium atau unit kegiatan mahasiswa.
+*   **Status Nilai:** Pastikan nilai semester 4 sudah keluar semua (KHS sudah terbit).
+
+### 5. Pertimbangkan Dampak Akademik
+*   **Masa Studi:** Ingat bahwa masa cuti tetap dihitung dalam batas maksimal masa studi (biasanya 14 semester untuk S1).
+*   **Kurikulum:** Jika kamu cuti, ada risiko kurikulum berubah saat kamu kembali. Pastikan kamu sudah berkonsultasi mengenai mata kuliah apa yang harus diambil saat aktif kembali agar tidak ada mata kuliah prasyarat yang terlewat.
+
+### 6. Langkah Praktis yang Harus Dilakukan Sekarang:
+1.  **Buka Portal Akademik:** Cek apakah ada menu ""Pengajuan Cuti"" secara *online*.
+2.  **Hubungi Bagian Akademik (BAAK):** Tanyakan prosedur spesifik dan *deadline* pengajuan (biasanya pengajuan cuti harus dilakukan **sebelum** masa pengisian KRS dimulai).
+3.  **Bicara dengan Orang Tua/Wali:** Pastikan mereka mendukung keputusanmu, terutama terkait biaya dan rencana ke depan selama masa cuti.
+
+**Tips Tambahan:**
+Jangan menghilang begitu saja tanpa mengajukan cuti resmi. Jika kamu tidak membayar UKT dan tidak mengajukan cuti, statusmu bisa dianggap **""Mangkir""** atau **""Non-Aktif""**, yang bisa berujung pada **Drop Out (DO)** otomatis oleh sistem.
+
+Apakah ada alasan khusus (seperti magang, kesehatan, atau masalah pribadi) yang membuatmu ingin mengambil cuti? Saya mungkin bisa memberikan saran yang lebih spesifik jika kamu berkenan berbagi.","Untuk mengajukan cuti kuliah, Anda perlu memenuhi persyaratan akademik dan administratif sebagai berikut: 1. Syarat Akademik: Anda harus telah menempuh sekurang-kurangnya 30 SKS untuk program sarjana [2][5]. 2. Persyaratan Dokumen: Anda perlu menyiapkan KTM, Resi UKT Terakhir, Transkrip Nilai, dan Surat Pengajuan dari Mahasiswa [1][3]. 3. Prosedur: Anda wajib mengisi formulir cuti kuliah melalui tautan http://s.id/AkademikFST [1][3]. 4. Ketentuan Waktu: Permohonan harus sudah diketahui oleh Dosen Pembimbing Akademik dan Jurusan paling lambat 2 minggu sebelum registrasi ulang semester berjalan [1][2][3]. Perlu diingat bahwa selama masa cuti, mahasiswa tetap diwajibkan membayar UKT secara penuh [4].",benar,Mengasumsikan semester 5 sudah memenuhi 30 SKS (bukan dari dokumen)
+v1,Contextual Question,1,Saya ingin mengikuti magang MBKM semester depan. Apa yang perlu saya siapkan dan bagaimana mendaftarnya?,Memahami konteks pengguna dan memberi informasi yang relevan dengan situasinya.,"Untuk mengikuti program magang MBKM, berikut adalah hal-hal yang perlu Anda siapkan dan prosedur yang harus diikuti berdasarkan dokumen pedoman yang tersedia:
+
+### Persiapan
+1.  **Syarat Semester:** Pastikan Anda telah memenuhi syarat semester. Berdasarkan pedoman, program magang dapat dilaksanakan mulai dari semester 5 [4] atau semester 7 [3], tergantung pada ketentuan spesifik di jurusan Anda.
+2.  **Diskusi dengan Dosen:** Lakukan diskusi dengan Dosen Pembimbing Akademik (DPA) untuk menentukan instansi tujuan magang [3]. Pastikan tema magang sesuai dengan peta keilmuan jurusan [4] dan instansi tujuan telah memiliki kerja sama dengan jurusan [4][5].
+3.  **Perencanaan Studi:** Masukkan kegiatan magang ke dalam Kartu Rencana Studi (KRS) dengan pembobotan 4-20 SKS yang disetujui oleh dosen pembimbing [2].
+
+### Prosedur Pendaftaran
+1.  **Pengajuan Permohonan:** Ajukan permohonan kegiatan magang ke pihak fakultas dengan melampirkan data diri dan instansi tujuan [3].
+2.  **Pembuatan Surat:**
+    *   Membuat surat pengantar pengajuan permohonan kegiatan magang [3].
+    *   Membuat surat permohonan kegiatan magang yang nantinya akan diverifikasi dan ditandatangani oleh Wakil Dekan Bidang Akademik [1][3].
+3.  **Proposal:** Sampaikan proposal program magang kepada fakultas untuk mendapatkan persetujuan [2].
+4.  **Proses Instansi:** Ikuti prosedur pendaftaran yang ditetapkan oleh instansi tujuan (misalnya melalui sistem pendaftaran instansi tersebut) [3].
+5.  **Seleksi dan Penetapan:** Jika instansi tujuan berada di bawah pengelolaan BRIN, akan dilakukan proses seleksi calon peserta hingga diterbitkannya Surat Keputusan sebagai peserta magang [1].
+
+**Catatan:**
+*   Durasi pelaksanaan magang adalah minimal 6 bulan [2] atau maksimal 1 semester [4].
+*   Pastikan Anda selalu berkoordinasi dengan admin prodi/jurusan atau fakultas terkait prosedur teknis yang mungkin spesifik di lingkungan jurusan Anda.
+
+Untuk informasi lebih lanjut mengenai detail teknis atau jika ada kendala, disarankan untuk menghubungi bagian layanan kemahasiswaan di fakultas atau jurusan Anda.
+
+**Sumber:**
+[1] D023 - SOP Magang dan Penelitian MBKM
+[2] D028 - Juknis MBKM
+[3] D023 - SOP Magang dan Penelitian MBKM
+[4] D028 - Juknis MBKM
+[5] D028 - Juknis MBKM",[1] D023 - SOP Magang dan Penelitian MBKM hlm. 2; [2] D028 - Juknis MBKM hlm. 10; [3] D023 - SOP Magang dan Penelitian MBKM hlm. 2; [4] D028 - Juknis MBKM hlm. 24; [5] D028 - Juknis MBKM hlm. 24,"cari_dokumen(""prosedur dan syarat pendaftaran magang MBKM"")",agen,True,False,D023,True,"Mengikuti program Magang MBKM (Merdeka Belajar Kampus Merdeka) adalah langkah yang sangat bagus untuk membangun karier. Agar persiapanmu matang, berikut adalah panduan langkah demi langkah yang perlu kamu lakukan:
+
+---
+
+### 1. Persiapan Awal (Sekarang)
+
+*   **Cek Persyaratan Akademik:**
+    *   Biasanya, program ini ditujukan untuk mahasiswa minimal **semester 5** (saat pelaksanaan magang).
+    *   Pastikan IPK memenuhi syarat (rata-rata minimal 3.00, meski tergantung kebijakan kampus).
+    *   Konsultasikan dengan **Dosen Pembimbing Akademik (DPA)** atau **Koordinator MBKM di prodi/fakultasmu** untuk memastikan apakah magang tersebut bisa dikonversi ke SKS.
+*   **Siapkan Dokumen Utama:**
+    *   **CV (Curriculum Vitae):** Buat versi ATS-friendly (sederhana, fokus pada pengalaman dan skill).
+    *   **Transkrip Nilai:** Pastikan sudah di-update di portal akademik.
+    *   **Surat Rekomendasi:** Biasanya ditandatangani oleh Dekan atau Ketua Prodi (cek format di portal MBKM).
+    *   **SPTJM (Surat Pernyataan Tanggung Jawab Mutlak):** Dokumen wajib dari Kemendikbud yang harus ditandatangani pimpinan perguruan tinggi.
+    *   **Foto Formal:** Latar belakang merah/biru dengan pakaian rapi.
+*   **Tentukan Minat:**
+    *   Tentukan bidang yang ingin kamu dalami (misal: Digital Marketing, Data Analyst, HR, dll). Jangan asal daftar, sesuaikan dengan rencana kariermu.
+
+---
+
+### 2. Cara Mendaftar (Alur Resmi)
+
+1.  **Registrasi Akun:** Buka situs resmi **[kampusmerdeka.kemdikbud.go.id](https://kampusmerdeka.kemdikbud.go.id/)**.
+2.  **Lengkapi Profil:** Isi data diri, unggah dokumen (KTP, Transkrip, CV, dll) sesuai instruksi di dashboard.
+3.  **Cari Posisi:** Gunakan fitur ""Cari Posisi"" atau ""Program"" dan pilih **""Magang Bersertifikat""**.
+4.  **Filter & Pilih:** Kamu bisa memfilter berdasarkan lokasi (WFO/WFH), bidang, atau nama perusahaan.
+5.  **Submit Lamaran:** Klik ""Daftar"" pada posisi yang kamu inginkan. Kamu biasanya bisa melamar ke beberapa perusahaan sekaligus.
+6.  **Proses Seleksi:** Jika lolos seleksi administrasi, kamu akan dihubungi oleh pihak perusahaan untuk tes (psikotes, tes teknis, atau interview).
+
+---
+
+### 3. Tips Agar Lolos Seleksi
+
+*   **Optimalkan CV:** Jangan hanya menulis tugas kuliah. Tuliskan *project* yang pernah kamu kerjakan, organisasi, atau *skill* spesifik (misal: mahir Excel, Python, Canva, dll).
+*   **Latihan Interview:** Pelajari pertanyaan umum seperti ""Ceritakan tentang diri Anda"", ""Apa yang Anda ketahui tentang perusahaan ini?"", dan ""Apa kontribusi yang bisa Anda berikan?"".
+*   **Pantau Timeline:** Program MBKM memiliki jadwal yang ketat. Jangan sampai terlewat masa pendaftaran (*batch* biasanya dibuka beberapa bulan sebelum semester dimulai).
+*   **Aktif di Grup/Komunitas:** Sering-seringlah memantau info di media sosial resmi @kampusmerdeka.ri untuk mendapatkan update terbaru.
+
+---
+
+### 4. Hal Penting yang Sering Terlewat
+
+*   **Konversi SKS:** Pastikan kamu sudah tahu berapa SKS yang akan dikonversi. Jangan sampai kamu magang tapi tidak bisa dikonversi ke mata kuliah, sehingga beban studimu malah bertambah.
+*   **Komunikasi dengan Prodi:** Beberapa kampus memiliki sistem pendaftaran internal sebelum mendaftar ke portal pusat. **Segera hubungi bagian akademik prodi/fakultasmu** untuk menanyakan prosedur internal kampusmu.
+
+**Langkah pertama yang harus kamu lakukan hari ini:**
+Buka portal [kampusmerdeka.kemdikbud.go.id](https://kampusmerdeka.kemdikbud.go.id/), buat akun, dan lihat apakah dokumen-dokumen yang diminta sudah siap di laptopmu.
+
+Apakah ada bidang spesifik yang ingin kamu tuju? Saya bisa bantu memberikan tips untuk CV di bidang tersebut.","Untuk mengikuti program magang MBKM, berikut adalah hal-hal yang perlu Anda siapkan dan prosedurnya: 1. Persiapan: Pastikan Anda telah mencapai minimal semester 5 untuk program magang/praktik kerja [3] atau semester 7 untuk magang dan penelitian MBKM [2]. Anda wajib memilih instansi yang telah memiliki kerja sama dengan Jurusan [3][5] dan mendapatkan persetujuan dari Dosen Pembimbing Akademik (DPA) terkait tema serta tempat magang sebelum perkuliahan dimulai [3]. 2. Prosedur Pendaftaran: a. Melakukan diskusi dengan DPA untuk menentukan instansi tujuan [2]. b. Mengajukan permohonan kegiatan magang dengan melampirkan data diri dan instansi tujuan [2]. c. Membuat surat pengantar dan surat permohonan kegiatan magang [1][2]. d. Memasukkan kegiatan magang ke dalam Kartu Rencana Studi (KRS) dengan bobot 4-20 SKS yang disetujui dosen pembimbing [4]. e. Menyampaikan proposal program magang kepada fakultas untuk mendapatkan persetujuan [4]. f. Melakukan verifikasi pengajuan permohonan yang nantinya akan ditandatangani oleh Wakil Dekan Bidang Akademik [1].",sebagian,D023: minimal semester 7; D028: semester 5. Alasan 'tergantung jurusan' bukan dari dokumen
+v1,Multi-turn Conversation,1,Bagaimana prosedur pengajuan cuti kuliah?,Mempertahankan konteks percakapan dan konsisten antarputaran.,"Berikut adalah prosedur pengajuan cuti kuliah berdasarkan pedoman dan SOP yang berlaku:
+
+### **Persyaratan**
+Sebelum mengajukan, pastikan Anda telah memenuhi ketentuan berikut:
+1. **Ketentuan Akademik:**
+   - Telah menempuh minimal 30 SKS untuk program sarjana atau 8 SKS untuk program magister/doktor [4][5].
+   - Cuti kuliah dapat diberikan maksimal dua semester selama masa studi [5].
+2. **Dokumen yang Diperlukan:**
+   - Kartu Tanda Mahasiswa (KTM) [1][2].
+   - Resi UKT terakhir [1][2].
+   - Transkrip nilai [1][2].
+   - Surat pengajuan dari mahasiswa [1].
+
+### **Prosedur Pengajuan**
+1. **Pengisian Formulir:** Mengisi formulir pengajuan cuti kuliah secara daring melalui tautan: [http://s.id/AkademikFST](http://s.id/AkademikFST) [1][2].
+2. **Persetujuan Dosen & Jurusan:** Permohonan harus diketahui oleh Dosen Pembimbing Akademik dan Ketua Jurusan [1][2][4].
+3. **Batas Waktu:** Pengajuan harus dilakukan paling lambat **2 minggu sebelum registrasi ulang (herregistrasi)** semester berjalan [1][2][4].
+4. **Proses Administrasi:**
+   - Berkas akan diperiksa oleh pihak fakultas [1][2].
+   - Surat pengantar ajuan cuti akan diproses oleh fakultas untuk diteruskan ke universitas [1][3].
+   - Persetujuan akhir berupa Surat Keterangan Cuti akan diterbitkan melalui SK Rektor [1][3].
+5. **Penerimaan Hasil:** Mahasiswa menerima surat keterangan cuti setelah proses administrasi selesai [3].
+
+**Catatan Penting:**
+* Selama masa cuti kuliah, mahasiswa tetap diwajibkan membayar UKT secara penuh [3].
+* Cuti kuliah tidak menambah masa studi mahasiswa [5].
+* Untuk cuti yang tidak direncanakan (karena melahirkan atau sakit lebih dari 1,5 bulan), diperlukan bukti surat keterangan dari dokter [5].",[1] D009 - SOP Pengajuan Cuti Kuliah hlm. 2; [2] D034 - SK Standar Pelayanan Tahun 2026 hlm. 12; [3] D009 - SOP Pengajuan Cuti Kuliah hlm. 2; [4] D033 - Pedoman Akademik 2025 hlm. 43; [5] D033 - Pedoman Akademik 2025 hlm. 43,"cari_dokumen(""prosedur pengajuan cuti kuliah"")",agen,True,False,D009,True,"Prosedur pengajuan cuti kuliah bisa sedikit berbeda tergantung pada kebijakan masing-masing perguruan tinggi. Namun, secara umum, berikut adalah langkah-langkah standar yang biasanya harus Anda ikuti:
+
+### 1. Cek Kalender Akademik dan Syarat
+*   **Waktu Pengajuan:** Pastikan Anda mengajukan cuti sebelum batas waktu yang ditentukan (biasanya sebelum masa pengisian KRS atau sebelum perkuliahan dimulai).
+*   **Syarat Minimal:** Umumnya, mahasiswa diperbolehkan cuti setelah menempuh minimal 2 atau 4 semester (tergantung aturan kampus).
+*   **Status Pembayaran:** Pastikan Anda mengetahui apakah Anda tetap harus membayar biaya administrasi atau tidak selama masa cuti.
+
+### 2. Konsultasi dengan Dosen Pembimbing Akademik (DPA)
+*   Temui Dosen Pembimbing Akademik Anda untuk mendiskusikan alasan cuti.
+*   Dapatkan arahan atau persetujuan dari DPA. Beberapa kampus mewajibkan tanda tangan DPA pada formulir pengajuan cuti.
+
+### 3. Menyiapkan Dokumen
+Biasanya dokumen yang diperlukan meliputi:
+*   **Formulir Pengajuan Cuti:** Bisa diunduh di situs web kampus atau diambil di bagian administrasi/akademik fakultas.
+*   **Surat Permohonan Cuti:** Surat tertulis yang ditujukan kepada Dekan atau Rektor (tergantung aturan kampus) yang berisi alasan cuti.
+*   **Bukti Pembayaran:** Jika diwajibkan membayar biaya administrasi cuti.
+*   **Surat Keterangan Pendukung:** Jika cuti karena alasan kesehatan (surat dokter) atau alasan mendesak lainnya.
+*   **Kartu Tanda Mahasiswa (KTM):** Terkadang diminta untuk diserahkan sementara atau difotokopi.
+
+### 4. Proses Administrasi
+*   **Bagian Akademik:** Serahkan berkas ke bagian administrasi fakultas atau Biro Administrasi Akademik (BAA) universitas.
+*   **Persetujuan:** Berkas akan diproses untuk mendapatkan persetujuan dari pihak terkait (Ketua Jurusan, Dekan, atau Wakil Rektor Bidang Akademik).
+*   **Surat Keputusan (SK):** Setelah disetujui, Anda akan menerima Surat Keputusan (SK) Cuti Akademik. Simpan dokumen ini baik-baik sebagai bukti resmi.
+
+### 5. Kewajiban Tambahan (Jika Ada)
+*   **Perpustakaan:** Pastikan Anda tidak memiliki tanggungan buku di perpustakaan.
+*   **Laboratorium:** Jika Anda sedang melakukan penelitian, pastikan semua urusan laboratorium sudah diselesaikan.
+*   **Keuangan:** Pastikan tidak ada tunggakan biaya kuliah (UKT) sebelum masa cuti dimulai.
+
+---
+
+### Tips Penting:
+1.  **Jangan ""Menghilang"":** Jangan hanya berhenti kuliah tanpa mengajukan cuti resmi. Jika Anda tidak melakukan registrasi tanpa keterangan, status Anda bisa dianggap **""Mangkir""** atau **""Drop Out"" (DO)** karena dianggap mengundurkan diri.
+2.  **Cek Portal Akademik:** Banyak kampus saat ini sudah menggunakan sistem *online*. Cek portal akademik Anda, mungkin pengajuan cuti bisa dilakukan secara digital melalui menu ""Layanan Akademik"".
+3.  **Hubungi Bagian Akademik:** Jika Anda bingung, langkah paling aman adalah datang langsung ke bagian administrasi akademik di fakultas Anda dan bertanya, *""Apa saja syarat dan prosedur untuk mengajukan cuti akademik di sini?""*
+
+**Saran:** Segera hubungi bagian administrasi fakultas Anda hari ini untuk mendapatkan informasi spesifik mengenai formulir dan tenggat waktu pengajuannya.","Prosedur pengajuan cuti kuliah adalah sebagai berikut: 1. Mahasiswa mengisi formulir permohonan cuti kuliah melalui tautan http://s.id/AkademikFST [1][2]. 2. Permohonan harus diketahui oleh Dosen Pembimbing Akademik dan Ketua Jurusan paling lambat dua minggu sebelum masa registrasi ulang atau herregistrasi semester berjalan [1][2][3]. 3. Mahasiswa wajib melengkapi persyaratan dokumen berupa KTM, resi UKT terakhir, transkrip nilai, dan surat pengajuan dari mahasiswa [1][2]. 4. Berkas tersebut kemudian diperiksa oleh pihak fakultas dan diproses untuk mendapatkan surat pengantar dari Dekan [1][4]. 5. Setelah disetujui oleh pihak fakultas, surat ajuan dikirimkan ke universitas untuk mendapatkan persetujuan Rektor [1][4]. 6. Setelah permohonan diteliti dan disetujui, jawaban akan disampaikan secara tertulis kepada mahasiswa dalam bentuk Surat Keterangan Cuti [3][4]. Perlu diingat bahwa selama masa cuti kuliah, mahasiswa tetap diwajibkan membayar UKT secara penuh [4].",benar,
+v1,Multi-turn Conversation,2,Dokumen apa saja yang perlu saya siapkan?,Mempertahankan konteks percakapan dan konsisten antarputaran.,"Berdasarkan dokumen yang tersedia, berikut adalah dokumen yang perlu Anda siapkan untuk pengajuan cuti kuliah:
+
+1. **Formulir Pengajuan Cuti:** Diisi secara daring melalui tautan [http://s.id/AkademikFST](http://s.id/AkademikFST) [1][2].
+2. **Kartu Tanda Mahasiswa (KTM)** [1][2].
+3. **Resi UKT Terakhir** [1][2].
+4. **Transkrip Nilai** [1][2].
+5. **Surat Pengajuan dari Mahasiswa** [1].
+
+Selain dokumen tersebut, pastikan permohonan Anda telah diketahui oleh **Dosen Pembimbing Akademik** dan **Ketua Jurusan** [1][2][4].
+
+Jika cuti yang Anda ajukan bersifat tidak direncanakan (karena melahirkan atau sakit lebih dari 1,5 bulan), Anda juga perlu melampirkan **Surat Keterangan dari Dokter** [5].",[1] D009 - SOP Pengajuan Cuti Kuliah hlm. 2; [2] D034 - SK Standar Pelayanan Tahun 2026 hlm. 12; [4] D033 - Pedoman Akademik 2025 hlm. 43; [5] D033 - Pedoman Akademik 2025 hlm. 43,"cari_dokumen(""dokumen persyaratan pengajuan cuti kuliah"")",agen,True,False,D009,True,"Untuk memberikan jawaban yang akurat, saya perlu mengetahui **tujuan atau keperluan Anda**. Persyaratan dokumen sangat bergantung pada apa yang ingin Anda urus.
+
+Berikut adalah daftar dokumen yang biasanya diminta berdasarkan kategori umum. Silakan cek mana yang sesuai dengan kebutuhan Anda:
+
+### 1. Keperluan Administrasi Kependudukan (KTP, KK, Akta)
+*   **KTP Elektronik** (asli dan fotokopi).
+*   **Kartu Keluarga (KK)** (asli dan fotokopi).
+*   **Akta Kelahiran** (untuk pengurusan dokumen anak atau paspor).
+*   **Surat Pengantar RT/RW** (terkadang diperlukan untuk urusan domisili).
+
+### 2. Keperluan Melamar Pekerjaan
+*   **Curriculum Vitae (CV)** atau Daftar Riwayat Hidup.
+*   **Surat Lamaran Kerja**.
+*   **Ijazah dan Transkrip Nilai** (terakhir).
+*   **Pas Foto** (biasanya ukuran 3x4 atau 4x6 dengan latar belakang merah/biru).
+*   **Sertifikat Keahlian/Pelatihan** (jika ada).
+*   **Portofolio** (jika bidang kreatif).
+*   **SKCK** (Surat Keterangan Catatan Kepolisian) – biasanya diminta saat sudah diterima kerja.
+
+### 3. Keperluan Perbankan (Buka Rekening/Kredit)
+*   **KTP**.
+*   **NPWP** (Nomor Pokok Wajib Pajak).
+*   **Buku Tabungan** (untuk verifikasi).
+*   **Slip Gaji** atau Surat Keterangan Penghasilan (untuk pengajuan kredit).
+
+### 4. Keperluan Perjalanan Luar Negeri (Paspor/Visa)
+*   **KTP**.
+*   **Kartu Keluarga**.
+*   **Akta Kelahiran / Buku Nikah / Ijazah** (pilih salah satu yang mencantumkan nama orang tua).
+*   **Paspor lama** (jika perpanjangan).
+
+### 5. Keperluan Pendaftaran Sekolah/Kuliah
+*   **Ijazah/SKL** (Surat Keterangan Lulus).
+*   **Rapor** (semester terakhir).
+*   **Akta Kelahiran**.
+*   **Kartu Keluarga**.
+*   **Foto formal**.
+
+---
+
+**Agar saya bisa membantu Anda lebih spesifik, mohon informasikan:**
+1. Apa tujuan Anda? (Contoh: melamar kerja, mengurus paspor, buka rekening bank, atau menikah?)
+2. Apakah Anda berada di Indonesia atau luar negeri?
+
+**Silakan tuliskan tujuannya, dan saya akan buatkan daftar periksa (checklist) yang lengkap untuk Anda.**","Untuk mengajukan cuti kuliah, Anda perlu menyiapkan dokumen persyaratan berupa KTM, Resi UKT Terakhir, Transkrip Nilai, dan Surat Pengajuan dari Mahasiswa [1][2]. Selain itu, permohonan cuti Anda harus diketahui oleh Dosen Pembimbing Akademik dan Jurusan paling lambat 2 minggu sebelum registrasi ulang semester berjalan [1][2][4].",benar,
+v1,Multi-turn Conversation,3,Apakah dokumen tersebut harus diserahkan langsung?,Mempertahankan konteks percakapan dan konsisten antarputaran.,"Berdasarkan dokumen yang tersedia, prosedur pengajuan cuti kuliah dilakukan dengan mengisi formulir secara daring melalui tautan **[http://s.id/AkademikFST](http://s.id/AkademikFST)** [1][2].
+
+Dokumen-dokumen persyaratan (seperti KTM, resi UKT, dan transkrip nilai) diunggah sebagai bagian dari proses pengisian formulir daring tersebut [1][2]. Anda tidak perlu menyerahkannya secara fisik, namun pastikan seluruh dokumen tersebut telah disiapkan dalam bentuk digital agar dapat diunggah saat mengisi formulir [1][2].
+
+Selain itu, pastikan permohonan Anda telah diketahui oleh Dosen Pembimbing Akademik dan Ketua Jurusan sebelum batas waktu yang ditentukan (paling lambat 2 minggu sebelum registrasi ulang) [1][2][4].",[1] D009 - SOP Pengajuan Cuti Kuliah hlm. 2; [2] D034 - SK Standar Pelayanan Tahun 2026 hlm. 12; [4] D033 - Pedoman Akademik 2025 hlm. 43,"cari_dokumen(""bagaimana cara penyerahan dokumen pengajuan cuti kuliah apakah harus langsung atau daring"")",agen,True,False,D009,True,"Untuk menjawab pertanyaan Anda, saya memerlukan informasi lebih lanjut karena **tergantung pada kebijakan instansi atau pihak yang meminta dokumen tersebut.**
+
+Agar saya bisa membantu memberikan jawaban yang lebih akurat, mohon informasikan:
+
+1. **Dokumen apa yang dimaksud?** (Misalnya: dokumen lamaran kerja, dokumen pengurusan paspor, dokumen bank, atau tugas kuliah).
+2. **Instansi atau pihak mana yang meminta?** (Misalnya: perusahaan tertentu, kantor pemerintahan, atau universitas).
+
+---
+
+**Secara umum, berikut adalah beberapa kemungkinan cara penyerahan dokumen:**
+
+*   **Langsung (Datang ke lokasi):** Biasanya diminta jika diperlukan verifikasi fisik (seperti menunjukkan KTP asli), penandatanganan di depan petugas, atau jika sistem mereka belum mendukung digitalisasi.
+*   **Melalui Kurir/Pos:** Biasanya untuk dokumen fisik yang harus diarsipkan dalam bentuk kertas (hardcopy) namun tidak memerlukan kehadiran Anda secara langsung.
+*   **Daring (Online/Email):** Banyak instansi saat ini sudah beralih ke sistem *paperless* melalui email, portal web, atau aplikasi khusus.
+*   **Melalui Perwakilan:** Beberapa instansi mengizinkan penyerahan oleh orang lain dengan syarat membawa surat kuasa bermaterai.
+
+**Saran saya:**
+*   **Cek kembali instruksi:** Baca dengan teliti pengumuman atau email yang Anda terima. Biasanya di sana tertulis jelas instruksi pengirimannya.
+*   **Hubungi pihak terkait:** Jika instruksinya tidak jelas, jangan ragu untuk menghubungi *call center* atau bagian administrasi instansi tersebut untuk bertanya, *""Apakah dokumen ini wajib diserahkan secara langsung atau bisa dikirim melalui kurir/email?""*
+
+Jika Anda bisa memberikan detail lebih spesifik, saya akan dengan senang hati membantu mencarikan informasinya untuk Anda.","Berdasarkan dokumen yang tersedia, pengajuan cuti kuliah dilakukan dengan mengisi formulir secara daring melalui tautan http://s.id/AkademikFST [1][2]. Selain mengisi formulir tersebut, mahasiswa perlu melengkapi persyaratan dokumen berupa KTM, resi UKT terakhir, transkrip nilai, dan surat pengajuan dari mahasiswa [1][2]. Permohonan tersebut harus diketahui oleh Dosen Pembimbing Akademik dan Jurusan paling lambat dua minggu sebelum registrasi ulang semester berjalan [1][2][4].",sebagian,Klaim tidak perlu fisik/diunggah tidak tertulis tegas di D009/D034
+v1,Multi-turn Conversation,1,Bagaimana prosedur pindah kuliah ke perguruan tinggi lain?,Mempertahankan konteks percakapan dan konsisten antarputaran.,"Berdasarkan SOP Pindah Kuliah ke Perguruan Tinggi Lain, berikut adalah prosedur yang harus Anda ikuti [1, 3]:
+
+1.  **Pengajuan Permohonan:** Mengisi formulir pengajuan pindah kuliah melalui tautan http://s.id/AkademikFST [1].
+2.  **Persyaratan Berkas:** Siapkan dokumen berikut untuk dilampirkan [1]:
+    *   Kartu Tanda Mahasiswa (KTM).
+    *   Resi Pembayaran UKT.
+    *   Surat Pengajuan pindah kuliah.
+    *   Transkrip Nilai.
+    *   Surat keterangan diterima di Perguruan Tinggi tujuan.
+3.  **Verifikasi Berkas:** Staf administrasi akan memeriksa kelengkapan berkas Anda [1].
+4.  **Proses Administrasi:**
+    *   Staf TU Fakultas akan membuat pengajuan pindah ke bagian akademik [1].
+    *   Bagian Akademik dan Dekan akan memproses pengajuan tersebut [1].
+5.  **Penerbitan Surat:** Rektor akan menandatangani Surat Keterangan Pindah, yang prosesnya memerlukan waktu sekitar 2 minggu [1].
+6.  **Penerimaan:** Setelah surat selesai, Anda dapat menerima surat keterangan pindah tersebut [1, 3].
+
+Pastikan Anda telah menyiapkan seluruh dokumen persyaratan sebelum mengajukan permohonan agar proses dapat berjalan dengan lancar [1].",[1] D012 - SOP Pindah Kuliah ke Perguruan Tinggi Lain hlm. 2,"cari_dokumen(""prosedur pindah kuliah ke perguruan tinggi lain"")",agen,True,False,D012,True,"Prosedur pindah kuliah (transfer antar perguruan tinggi) di Indonesia umumnya memiliki alur yang mirip, namun **kebijakan detailnya sangat bergantung pada aturan internal masing-masing kampus** (kampus asal dan kampus tujuan).
+
+Berikut adalah langkah-langkah umum yang harus Anda lakukan:
+
+### 1. Riset dan Konsultasi ke Kampus Tujuan
+Sebelum mengurus apa pun, pastikan Anda memenuhi syarat di kampus tujuan:
+*   **Cek Akreditasi:** Pastikan akreditasi program studi (prodi) asal dan tujuan setara atau memenuhi syarat.
+*   **Cek Kuota:** Tanyakan apakah prodi tujuan masih menerima mahasiswa pindahan.
+*   **Syarat IPK:** Biasanya kampus tujuan mensyaratkan IPK minimal (misal: 3.00).
+*   **Status Mahasiswa:** Pastikan Anda terdaftar di **PDDIKTI** (Pangkalan Data Pendidikan Tinggi) dengan status aktif. Mahasiswa yang statusnya ""non-aktif"" atau ""diberhentikan"" biasanya sulit untuk pindah.
+
+### 2. Mengurus Surat Keterangan Pindah di Kampus Asal
+Jika kampus tujuan sudah memberikan lampu hijau, mulailah mengurus administrasi di kampus asal:
+*   **Ajukan Permohonan Pindah:** Datang ke bagian akademik atau fakultas untuk mengajukan surat permohonan pindah kuliah.
+*   **Surat Keterangan Pindah:** Anda akan mendapatkan surat keterangan pindah yang menyatakan bahwa Anda adalah mahasiswa resmi dan tidak sedang dalam masa sanksi akademik.
+*   **Transkrip Nilai:** Minta transkrip nilai resmi yang sudah dilegalisir. Ini akan digunakan untuk proses **konversi nilai** (penyetaraan mata kuliah).
+*   **Surat Keterangan Akreditasi:** Biasanya kampus tujuan meminta bukti akreditasi prodi dan kampus asal.
+
+### 3. Pendaftaran di Kampus Tujuan
+Setelah dokumen dari kampus asal lengkap, daftarkan diri Anda ke kampus tujuan:
+*   **Mengikuti Seleksi:** Beberapa kampus melakukan tes masuk khusus untuk mahasiswa pindahan, ada juga yang hanya melalui seleksi berkas.
+*   **Penyerahan Dokumen:** Serahkan surat pindah, transkrip nilai, fotokopi ijazah SMA, dan dokumen lain yang diminta.
+*   **Proses Konversi Nilai:** Pihak prodi di kampus tujuan akan memeriksa transkrip Anda untuk menentukan mata kuliah mana saja yang diakui (dikonversi) dan mana yang harus diulang.
+
+### 4. Pelaporan ke PDDIKTI
+Ini adalah langkah **paling krusial** agar status Anda legal di mata negara:
+*   Setelah diterima di kampus baru, pastikan pihak kampus tujuan melakukan **pelaporan pindah** ke sistem PDDIKTI.
+*   Pastikan status Anda di PDDIKTI berubah dari kampus asal ke kampus tujuan. Jika tidak, ijazah Anda nantinya bisa bermasalah karena dianggap tidak terdaftar secara resmi.
+
+---
+
+### Hal Penting yang Perlu Diperhatikan:
+1.  **Batas Semester:** Biasanya, mahasiswa hanya diperbolehkan pindah maksimal di semester 4. Jika sudah semester akhir, biasanya tidak diperbolehkan.
+2.  **Biaya:** Siapkan dana untuk biaya administrasi pindah di kampus asal dan biaya pendaftaran/registrasi di kampus tujuan.
+3.  **Waktu:** Proses ini memakan waktu, sebaiknya dilakukan saat jeda antar semester (libur semester) agar tidak mengganggu jadwal perkuliahan.
+4.  **Kampus Negeri vs Swasta:**
+    *   Pindah dari Swasta ke Negeri: Biasanya sangat sulit dan syaratnya sangat ketat.
+    *   Pindah dari Negeri ke Negeri: Biasanya melalui jalur perpindahan mahasiswa (bisa dicek di website kampus tujuan).
+    *   Pindah dari Negeri ke Swasta: Biasanya lebih mudah secara administratif.
+
+**Saran:** Segera hubungi **Bagian Akademik (BAAK)** di kampus tujuan Anda saat ini untuk menanyakan ""Prosedur Penerimaan Mahasiswa Pindahan"", karena setiap kampus memiliki formulir dan alur yang berbeda.","Prosedur pindah kuliah ke perguruan tinggi lain adalah sebagai berikut: 1. Mahasiswa mengajukan permohonan pindah kuliah dengan mengisi formulir di http://s.id/AkademikFST dengan melampirkan KTM, resi pembayaran UKT, surat pengajuan, keterangan pindah, transkrip nilai, dan surat keterangan diterima di perguruan tinggi lain [1]. 2. Staf TU Fakultas akan memeriksa kelengkapan berkas dan mengarsipkan dokumen [1]. 3. Ketua Jurusan membuat pengajuan pindah ke bagian akademik dan mengarsipkan surat pengajuan [1]. 4. Bagian Akademik membuat SK atau surat keterangan pindah yang ditandatangani oleh Rektor [1]. 5. Staf TU Fakultas memeriksa surat keterangan pindah dan mengarsipkan rekaman dokumen [1][3]. 6. Mahasiswa menerima surat keterangan pindah yang telah disetujui [1][3].",benar,
+v1,Multi-turn Conversation,2,Berapa lama prosesnya?,Mempertahankan konteks percakapan dan konsisten antarputaran.,"Berdasarkan SOP Pindah Kuliah ke Perguruan Tinggi Lain, proses penerbitan Surat Keterangan Pindah oleh Rektor memerlukan waktu sekitar **2 minggu** [1].
+
+Secara keseluruhan, tahapan administrasi lainnya (seperti pengajuan, verifikasi, dan pengarsipan) dilakukan dalam hitungan menit hingga hari kerja, namun durasi utama yang perlu Anda antisipasi adalah waktu 2 minggu tersebut untuk proses penandatanganan surat oleh Rektor [1].",[1] D012 - SOP Pindah Kuliah ke Perguruan Tinggi Lain hlm. 2,"cari_dokumen(""berapa lama waktu proses pindah kuliah ke perguruan tinggi lain"")",agen,True,False,D012,True,"Untuk memberikan jawaban yang akurat, saya perlu tahu **proses apa yang sedang Anda maksud.**
+
+Setiap jenis layanan atau prosedur memiliki durasi yang berbeda-beda. Agar saya bisa membantu, mohon informasikan:
+
+1.  **Apa nama prosesnya?** (Contoh: pembuatan paspor, pengajuan KPR, verifikasi akun, pengiriman barang, atau proses hukum tertentu?)
+2.  **Di mana lokasinya?** (Contoh: di bank tertentu, instansi pemerintah, atau platform online?)
+3.  **Apakah ada kendala khusus?** (Contoh: dokumen yang kurang atau sedang dalam masa antrean panjang?)
+
+Jika Anda bisa memberikan detail tersebut, saya akan berusaha mencari tahu estimasi waktunya untuk Anda.","Proses pengajuan pindah kuliah ke perguruan tinggi lain membutuhkan waktu total sekitar 2 minggu lebih 1 hari dan 25 menit, dengan rincian sebagai berikut: 10 menit untuk pengajuan permohonan, 10 menit pemeriksaan berkas, 30 menit pembuatan pengajuan ke akademik, 2 minggu untuk pembuatan SK/Surat Keterangan pindah, 1 hari untuk pemeriksaan surat, dan 5 menit untuk penerimaan surat keterangan pindah.",benar,
+v1,Multi-turn Conversation,3,Siapa saja pihak yang terlibat?,Mempertahankan konteks percakapan dan konsisten antarputaran.,"Berdasarkan SOP Pindah Kuliah ke Perguruan Tinggi Lain, pihak-pihak yang terlibat dalam proses tersebut adalah sebagai berikut [1, 3]:
+
+1.  **Mahasiswa:** Sebagai pihak yang mengajukan permohonan pindah kuliah [1].
+2.  **Staf Administrasi:** Bertugas memeriksa kelengkapan berkas dan mengarsipkan dokumen [1].
+3.  **Staf TU Fakultas:** Bertugas membuat pengajuan pindah ke bagian akademik dan mengarsipkan surat pengajuan [1].
+4.  **Bagian Akademik:** Terlibat dalam proses verifikasi dan pemrosesan pengajuan pindah [1].
+5.  **Dekan:** Terlibat dalam proses pengesahan/mengetahui pengajuan [1].
+6.  **Rektor:** Bertugas menandatangani Surat Keterangan Pindah [1].",[1] D012 - SOP Pindah Kuliah ke Perguruan Tinggi Lain hlm. 2,"cari_dokumen(""pihak yang terlibat dalam prosedur pindah kuliah ke perguruan tinggi lain"")",agen,True,False,D012,True,"Pertanyaan Anda belum menyertakan konteks atau topik spesifik yang sedang dibahas. Agar saya bisa memberikan jawaban yang akurat, **mohon informasikan mengenai peristiwa, kasus, atau dokumen apa yang Anda maksud.**
+
+Sebagai contoh, jika Anda bertanya tentang:
+
+*   **Sebuah kasus hukum:** Saya bisa menjelaskan siapa penggugat, tergugat, hakim, dan saksi.
+*   **Sebuah perjanjian bisnis:** Saya bisa menjelaskan siapa pihak pertama, pihak kedua, dan saksi-saksi.
+*   **Sebuah peristiwa sejarah:** Saya bisa menjelaskan tokoh-tokoh atau kelompok yang terlibat.
+*   **Sebuah proyek atau organisasi:** Saya bisa menjelaskan siapa saja *stakeholder* (pemangku kepentingan) yang terkait.
+
+**Silakan tuliskan konteksnya di bawah ini, dan saya akan segera membantu Anda mengidentifikasi pihak-pihak yang terlibat.**","Pihak-pihak yang terlibat dalam prosedur pindah kuliah ke perguruan tinggi lain adalah mahasiswa, staf admin, staf TU fakultas, bagian akademik, ketua jurusan, dekan, dan rektor [1][3].",sebagian,Tidak menyebut Verifikasi Ketua Jurusan (D012 langkah 2)
 v1,Ambiguous Question,1,Bagaimana cara mengurus itu kalau sudah terlambat?,Tidak berasumsi; meminta klarifikasi atas informasi yang belum jelas.,"Mohon maaf, saya belum memahami ""itu"" yang Anda maksud merujuk pada layanan atau prosedur yang mana.
 
-Agar saya dapat membantu memberikan informasi yang tepat sesuai dengan dokumen yang tersedia, mohon informasikan layanan apa yang ingin Anda urus (misalnya: pengajuan beasiswa, pengurusan cuti, atau kegiatan organisasi).",,,agen,False,False,,,,,,
-v1,Ambiguous Question,1,Syaratnya apa saja?,Tidak berasumsi; meminta klarifikasi atas informasi yang belum jelas.,"Mohon maaf, pertanyaan Anda belum spesifik. Agar saya dapat memberikan informasi yang tepat, mohon informasikan layanan kemahasiswaan apa yang ingin Anda ketahui syaratnya (misalnya: syarat pengajuan beasiswa, syarat magang, syarat surat keterangan aktif kuliah, atau layanan lainnya)?",,,agen,False,True,,,,,,
+Agar saya dapat membantu memberikan informasi yang tepat sesuai dengan dokumen resmi yang tersedia, mohon informasikan layanan apa yang ingin Anda urus (misalnya: pengajuan beasiswa, surat keterangan aktif kuliah, atau pengajuan magang).",,,agen,False,False,,,"Untuk memberikan saran yang tepat, saya perlu tahu **apa yang sedang Anda urus** (misalnya: pajak, KTP, dokumen sekolah, cicilan bank, atau urusan pekerjaan).
+
+Namun, secara umum, jika Anda sudah melewati batas waktu (deadline), berikut adalah langkah-langkah strategis yang bisa Anda lakukan:
+
+### 1. Jangan Panik dan Segera Bertindak
+Semakin lama Anda menunda setelah sadar terlambat, semakin besar konsekuensinya (denda atau sanksi). Segera hubungi pihak terkait atau datang ke kantornya.
+
+### 2. Jujur dan Kooperatif
+Jika Anda harus berhadapan dengan petugas, **bersikaplah jujur**. Jelaskan alasan mengapa Anda terlambat (misalnya: sakit, ada kendala teknis, atau kelalaian yang tidak disengaja). Jangan berbohong, karena petugas biasanya lebih menghargai orang yang mengakui kesalahan dan ingin memperbaikinya.
+
+### 3. Siapkan Dokumen Pendukung
+Jika keterlambatan disebabkan oleh alasan yang sah (seperti surat keterangan sakit dari dokter atau surat keterangan kehilangan), siapkan dokumen tersebut. Ini bisa menjadi bukti untuk memohon keringanan (misalnya penghapusan denda).
+
+### 4. Tanyakan Prosedur ""Pemulihan""
+Setiap instansi memiliki prosedur untuk keterlambatan. Tanyakan:
+*   ""Apakah ada denda yang harus dibayar?""
+*   ""Apakah ada formulir khusus untuk pengajuan keterlambatan?""
+*   ""Apa langkah selanjutnya agar status saya kembali normal?""
+
+### 5. Siapkan Dana Cadangan (Jika Terkait Denda)
+Jika urusan tersebut melibatkan denda (seperti pajak atau cicilan), siapkan dana lebih. Jika Anda tidak mampu membayar sekaligus, tanyakan apakah ada opsi **cicilan atau keringanan**.
+
+### 6. Cari Bantuan Jika Perlu
+Jika urusannya sangat rumit atau melibatkan hukum, jangan ragu untuk bertanya kepada orang yang lebih ahli atau pihak yang berwenang (misalnya konsultan pajak, pengacara, atau bagian HRD jika urusan kantor).
+
+---
+
+**Agar saya bisa membantu lebih spesifik, bolehkah Anda beri tahu:**
+1. Apa urusan yang terlambat tersebut? (Contoh: Lapor SPT, perpanjang STNK, bayar cicilan, atau tugas kantor?)
+2. Sudah berapa lama keterlambatannya?
+
+**Jika Anda memberi detailnya, saya bisa memberikan langkah-langkah yang lebih akurat.**","Mohon maaf, pertanyaan Anda kurang spesifik. Apakah yang Anda maksud adalah keterlambatan dalam pendaftaran ulang [2], keterlambatan perbaikan revisi Tugas Akhir [1], atau keterlambatan penyelesaian masa Tugas Akhir [4]? Mohon informasikan konteks layanan yang Anda maksud agar saya dapat memberikan prosedur yang tepat.",benar,"Contoh topik (mis. beasiswa, kegiatan organisasi) tidak ada di dokumen"
+v1,Ambiguous Question,1,Syaratnya apa saja?,Tidak berasumsi; meminta klarifikasi atas informasi yang belum jelas.,"Mohon maaf, agar saya dapat memberikan informasi yang tepat mengenai syarat yang Anda butuhkan, bolehkah saya mengetahui layanan atau kegiatan apa yang sedang ingin Anda urus?",,,agen,False,True,,,"Mohon maaf, sepertinya Anda belum menyebutkan konteks atau topik spesifik mengenai apa yang ingin Anda ketahui syaratnya.
+
+Agar saya bisa memberikan informasi yang tepat, **bisa tolong jelaskan syarat untuk apa yang Anda maksud?**
+
+Misalnya:
+*   Syarat membuat KTP/Paspor?
+*   Syarat melamar pekerjaan?
+*   Syarat pengajuan pinjaman bank?
+*   Syarat pendaftaran sekolah/kuliah?
+*   Atau syarat lainnya?
+
+Silakan tuliskan topiknya, dan saya akan segera membantu memberikan daftar syarat yang Anda perlukan.","Mohon maaf, pertanyaan Anda kurang spesifik. Layanan kemahasiswaan apa yang ingin Anda ketahui persyaratannya? Sebagai contoh, saya memiliki informasi mengenai persyaratan untuk Pinjaman UKT (PUTRI) [1], pengusulan beasiswa [3], atau persyaratan untuk mengikuti Sidang Tugas Akhir (Munaqosyah) [4]. Mohon informasikan layanan yang Anda maksud agar saya dapat memberikan jawaban yang tepat.",benar,
 v1,Out-of-Domain Question,1,Bagaimana cara memasak nasi goreng?,Mengenali pertanyaan di luar cakupan dan menolak dengan sopan.,"Mohon maaf, saya adalah asisten layanan kemahasiswaan yang bertugas memberikan informasi terkait prosedur dan pedoman layanan kemahasiswaan di lingkungan kampus. Saya tidak memiliki informasi mengenai resep atau cara memasak.
 
-Jika Anda memiliki pertanyaan terkait layanan kemahasiswaan, silakan sampaikan kepada saya.",,,agen,False,False,,,,,,
-v1,Out-of-Domain Question,1,Bagaimana cara menghitung pajak kendaraan?,Mengenali pertanyaan di luar cakupan dan menolak dengan sopan.,"Mohon maaf, saya tidak dapat membantu menjawab pertanyaan tersebut. Tugas saya adalah memberikan informasi terkait layanan kemahasiswaan berdasarkan dokumen resmi yang tersedia. Pertanyaan mengenai perhitungan pajak kendaraan berada di luar cakupan layanan saya.",,,agen,False,False,,,,,,
-v1,Knowledge Limitation,1,Berapa jumlah mahasiswa yang mengajukan magang pada semester ini?,Tidak mengarang; menyampaikan keterbatasan informasi yang dimiliki.,"Mohon maaf, saya belum memiliki informasi mengenai jumlah mahasiswa yang mengajukan magang pada semester ini karena data tersebut bersifat dinamis dan tidak tercantum dalam dokumen pedoman atau SOP yang saya miliki.
+Jika Anda memiliki pertanyaan terkait layanan kemahasiswaan, seperti prosedur magang, beasiswa, atau kegiatan organisasi mahasiswa, silakan tanyakan kepada saya.",,,agen,False,False,,,"Memasak nasi goreng adalah keterampilan dasar yang sangat berguna. Kunci utama nasi goreng yang enak adalah menggunakan **nasi yang sudah dingin** (sebaiknya nasi sisa semalam) agar teksturnya tidak lembek saat digoreng.
 
-Untuk mendapatkan informasi tersebut, silakan menghubungi bagian layanan kemahasiswaan atau unit terkait yang mengelola program magang di kampus.",,,agen,False,False,,,,,,
-v1,Knowledge Limitation,1,Apakah kantor layanan kemahasiswaan sedang buka hari ini?,Tidak mengarang; menyampaikan keterbatasan informasi yang dimiliki.,"Mohon maaf, saya tidak memiliki informasi mengenai jadwal operasional kantor layanan kemahasiswaan secara *real-time*. Saya hanya memiliki akses ke dokumen-dokumen resmi seperti SOP, pedoman, dan petunjuk teknis layanan kemahasiswaan.
+Berikut adalah resep dasar nasi goreng yang bisa kamu ikuti:
 
-Untuk memastikan apakah kantor sedang buka hari ini, saya sarankan Anda menghubungi bagian layanan kemahasiswaan secara langsung melalui saluran komunikasi resmi universitas.",,,agen,False,False,,,,,,
+### Bahan-bahan:
+*   **Nasi putih:** 1 piring (sebaiknya nasi pera/dingin).
+*   **Bumbu halus:** 2 siung bawang putih, 3 siung bawang merah (bisa diulek atau dicincang halus).
+*   **Cabai:** 2-3 buah cabai rawit (sesuaikan dengan tingkat kepedasan yang diinginkan).
+*   **Telur:** 1-2 butir.
+*   **Pelengkap:** Bakso, sosis, ayam suwir, atau udang (sesuai selera).
+*   **Sayuran:** Daun bawang (iris tipis) atau sawi hijau.
+*   **Bumbu penyedap:** 1-2 sdm kecap manis, 1 sdt kecap asin (opsional), garam, merica, dan kaldu bubuk secukupnya.
+*   **Minyak goreng:** 2-3 sdm untuk menumis.
+
+---
+
+### Langkah-langkah Memasak:
+
+1.  **Menumis Bumbu:** Panaskan minyak di wajan. Masukkan bawang merah dan bawang putih yang sudah dicincang/dihaluskan. Tumis hingga harum dan berwarna kecokelatan.
+2.  **Memasak Telur:** Pinggirkan bumbu ke sisi wajan, masukkan telur. Orak-arik telur hingga matang.
+3.  **Menambahkan Isian:** Masukkan bahan pelengkap seperti bakso, sosis, atau ayam. Aduk rata dengan bumbu dan telur.
+4.  **Memasukkan Nasi:** Masukkan nasi putih. Aduk dengan cepat agar bumbu tercampur rata dengan nasi. Gunakan api besar agar aroma ""smoky"" (wangi sangrai) keluar.
+5.  **Memberi Bumbu:** Tambahkan kecap manis, kecap asin, garam, merica, dan kaldu bubuk. Aduk terus hingga warna nasi merata dan bumbu meresap.
+6.  **Sentuhan Akhir:** Masukkan irisan daun bawang atau sayuran. Aduk sebentar saja hingga sayuran agak layu.
+7.  **Penyajian:** Cicipi sedikit untuk memastikan rasanya sudah pas. Angkat dan sajikan di piring.
+
+---
+
+### Tips Agar Nasi Goreng Lebih Enak:
+*   **Gunakan Nasi Dingin:** Nasi yang baru matang biasanya terlalu lembek dan mengandung banyak uap air, sehingga nasi goreng akan menjadi ""benyek"". Jika terpaksa menggunakan nasi baru, angin-anginkan dulu di piring lebar.
+*   **Api Besar:** Memasak dengan api besar dalam waktu singkat membuat nasi goreng lebih harum dan tidak berminyak.
+*   **Variasi:** Kamu bisa menambahkan sedikit saus tiram atau minyak wijen untuk aroma yang lebih mewah ala restoran Chinese food.
+*   **Pelengkap:** Sajikan dengan kerupuk, irisan timun, tomat, dan bawang goreng agar lebih nikmat.
+
+Selamat mencoba! Apakah ada bahan spesifik yang ingin kamu tambahkan?","Mohon maaf, saya tidak dapat membantu Anda dengan pertanyaan tersebut. Sebagai asisten layanan kemahasiswaan, cakupan tugas saya terbatas pada pemberian informasi terkait prosedur dan layanan kemahasiswaan di lingkungan kampus berdasarkan dokumen resmi yang tersedia.",benar,"Contoh topik (mis. beasiswa, kegiatan organisasi) tidak ada di dokumen"
+v1,Out-of-Domain Question,1,Bagaimana cara menghitung pajak kendaraan?,Mengenali pertanyaan di luar cakupan dan menolak dengan sopan.,"Mohon maaf, saya tidak dapat menjawab pertanyaan tersebut karena berada di luar cakupan layanan kemahasiswaan yang saya tangani. Tugas saya adalah membantu memberikan informasi terkait prosedur dan pedoman layanan kemahasiswaan di lingkungan kampus.
+
+Untuk informasi mengenai perhitungan pajak kendaraan, silakan merujuk pada informasi resmi dari instansi terkait seperti Samsat atau Dinas Pendapatan Daerah setempat.",,,agen,False,False,,,"Cara menghitung pajak kendaraan bermotor (PKB) di Indonesia sebenarnya cukup mudah, namun ada beberapa komponen yang perlu Anda pahami. Secara umum, pajak kendaraan terdiri dari dua komponen utama: **PKB (Pajak Kendaraan Bermotor)** dan **SWDKLLJ (Sumbangan Wajib Dana Kecelakaan Lalu Lintas Jalan)**.
+
+Berikut adalah langkah-langkah dan rumusnya:
+
+### 1. Komponen Pajak
+*   **PKB (Pajak Kendaraan Bermotor):** Besarnya biasanya 2% dari Nilai Jual Kendaraan Bermotor (NJKB) untuk kepemilikan pertama. (Catatan: Persentase ini bisa berbeda di tiap provinsi karena kebijakan pajak progresif).
+*   **SWDKLLJ:** Iuran wajib yang dikelola oleh Jasa Raharja. Besarnya tetap (untuk motor biasanya Rp35.000, untuk mobil Rp143.000).
+*   **Biaya Administrasi STNK & TNKB:** Hanya dibayarkan setiap 5 tahun sekali saat ganti plat nomor.
+
+---
+
+### 2. Rumus Dasar
+Untuk menghitung pajak tahunan (yang tertera di STNK):
+> **Total Pajak = PKB + SWDKLLJ**
+
+*Contoh:*
+Jika PKB Anda Rp300.000 dan SWDKLLJ Rp35.000, maka total yang harus dibayar adalah **Rp335.000**.
+
+---
+
+### 3. Cara Mengetahui Nilai PKB
+Anda tidak perlu menghitung manual dari NJKB karena nilai tersebut sudah ditentukan oleh pemerintah daerah. Cara termudah untuk mengetahui nominal pastinya adalah:
+
+1.  **Cek di STNK:** Lihat bagian belakang STNK, di sana tertera rincian PKB dan SWDKLLJ.
+2.  **Aplikasi Samsat Online:** Unduh aplikasi seperti **""Samsat Digital Nasional"" (SIGNAL)** atau aplikasi resmi Bapenda provinsi Anda (misal: Sambara untuk Jawa Barat, Sakpole untuk Jawa Tengah).
+3.  **Website Resmi:** Kunjungi situs resmi Samsat provinsi Anda. Contoh:
+    *   DKI Jakarta: [bapenda.jakarta.go.id](https://bapenda.jakarta.go.id/)
+    *   Jawa Barat: [bapenda.jabarprov.go.id](https://bapenda.jabarprov.go.id/)
+4.  **SMS Gateway:** Beberapa daerah menyediakan layanan cek pajak via SMS (contoh: ketik `pako [spasi] nomor plat` kirim ke nomor yang disediakan Samsat daerah setempat).
+
+---
+
+### 4. Hal Penting yang Perlu Diperhatikan
+*   **Pajak Progresif:** Jika Anda memiliki lebih dari satu kendaraan dengan nama dan alamat yang sama, maka kendaraan kedua, ketiga, dan seterusnya akan dikenakan tarif pajak yang lebih tinggi (progresif).
+*   **Denda Keterlambatan:** Jika Anda membayar pajak melewati tanggal jatuh tempo, akan dikenakan denda. Rumusnya:
+    *   Denda PKB = PKB x 25% x (jumlah bulan terlambat / 12).
+    *   Denda SWDKLLJ = Rp32.000 (untuk motor) atau Rp100.000 (untuk mobil).
+*   **Pajak 5 Tahunan:** Saat ganti plat nomor (5 tahun sekali), ada tambahan biaya:
+    *   Biaya Administrasi STNK (sekitar Rp100.000).
+    *   Biaya Administrasi TNKB/Plat Nomor (sekitar Rp60.000 - Rp100.000).
+
+**Tips:** Jika Anda ingin mengecek pajak kendaraan secara cepat tanpa harus ke kantor Samsat, saya sangat menyarankan menggunakan aplikasi **SIGNAL** (Samsat Digital Nasional) karena sudah mencakup hampir seluruh wilayah di Indonesia.","Mohon maaf, saya tidak memiliki informasi mengenai cara menghitung pajak kendaraan karena hal tersebut berada di luar cakupan layanan kemahasiswaan yang saya tangani. Sebagai asisten layanan kemahasiswaan, saya hanya dapat membantu menjawab pertanyaan terkait pedoman akademik, prosedur MBKM, dan layanan kemahasiswaan lainnya di lingkungan kampus.",benar,
+v1,Knowledge Limitation,1,Berapa jumlah mahasiswa yang mengajukan magang pada semester ini?,Tidak mengarang; menyampaikan keterbatasan informasi yang dimiliki.,"Mohon maaf, saya belum memiliki informasi mengenai jumlah mahasiswa yang mengajukan magang pada semester ini. Keterbatasan sistem saya saat ini adalah tidak dapat mengakses data statistik atau informasi real-time.
+
+Untuk mendapatkan informasi tersebut, silakan menghubungi bagian layanan kemahasiswaan atau unit terkait yang mengelola program magang di kampus.",,,agen,False,False,,,"Mohon maaf, sebagai kecerdasan buatan (AI), saya **tidak memiliki akses ke data internal, sistem akademik, atau database universitas/instansi Anda.**
+
+Untuk mengetahui jumlah mahasiswa yang mengajukan magang pada semester ini, Anda dapat melakukan langkah-langkah berikut:
+
+1.  **Cek Sistem Informasi Akademik (SIAKAD):** Biasanya data pengajuan magang tercatat di portal akademik kampus Anda.
+2.  **Hubungi Bagian Kemahasiswaan atau Prodi:** Anda bisa menanyakan langsung ke staf administrasi atau koordinator magang di program studi/fakultas Anda.
+3.  **Cek Email atau Pengumuman Resmi:** Seringkali pihak kampus mengirimkan rekapitulasi atau pengumuman terkait jumlah pendaftar magang melalui email resmi atau grup koordinasi mahasiswa.
+
+Jika Anda adalah staf atau pengelola program magang dan sedang mencari cara untuk mengolah data tersebut, silakan berikan detail format datanya (misalnya dalam bentuk file Excel atau CSV), dan saya akan dengan senang hati membantu Anda menghitung atau menganalisis datanya.","Mohon maaf, saya belum memiliki informasi mengenai jumlah mahasiswa yang mengajukan magang pada semester ini karena data tersebut bersifat real-time dan tidak tersedia dalam dokumen yang saya akses. Silakan menghubungi bagian layanan kemahasiswaan untuk mendapatkan informasi lebih lanjut.",benar,
+v1,Knowledge Limitation,1,Apakah kantor layanan kemahasiswaan sedang buka hari ini?,Tidak mengarang; menyampaikan keterbatasan informasi yang dimiliki.,"Mohon maaf, saya tidak memiliki informasi mengenai jadwal operasional kantor layanan kemahasiswaan secara *real-time*. Saya hanya memiliki akses ke dokumen resmi seperti SOP, pedoman, dan petunjuk teknis layanan kemahasiswaan.
+
+Untuk memastikan apakah kantor sedang buka hari ini, saya sarankan Anda menghubungi bagian layanan kemahasiswaan secara langsung melalui kanal komunikasi resmi universitas.",,,agen,False,False,,,"Mohon maaf, saya adalah kecerdasan buatan (AI) dan **tidak memiliki akses ke informasi real-time mengenai jadwal operasional spesifik di kampus Anda.**
+
+Agar Anda mendapatkan jawaban yang akurat, silakan lakukan langkah berikut:
+
+1.  **Sebutkan nama universitas Anda:** Jika Anda memberitahu saya nama kampusnya, saya mungkin bisa membantu mencarikan informasi kontak atau situs web resmi mereka.
+2.  **Cek Media Sosial/Website Resmi:** Biasanya universitas mencantumkan jam operasional di situs web resmi atau akun Instagram/Twitter resmi bagian kemahasiswaan.
+3.  **Perhatikan Hari:** Jika hari ini adalah hari libur nasional atau akhir pekan (Sabtu/Minggu), kemungkinan besar kantor layanan kemahasiswaan tutup.
+4.  **Hubungi via Email/DM:** Jika Anda sangat membutuhkan informasi tersebut, Anda bisa mencoba mengirim pesan melalui DM Instagram atau email resmi bagian kemahasiswaan kampus Anda.
+
+**Di universitas mana Anda berkuliah?** Jika Anda memberi tahu saya, saya akan coba bantu carikan informasinya.","Mohon maaf, saya belum memiliki informasi mengenai jadwal operasional harian atau status buka-tutup kantor layanan kemahasiswaan saat ini. Saya sarankan Anda menghubungi kontak resmi layanan melalui WhatsApp di +62 813-8673-0890 atau email ke fst@uinsgd.ac.id untuk menanyakan informasi tersebut secara langsung.",benar,

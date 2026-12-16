@@ -2,6 +2,7 @@
 
 Proyek UAS *AI Chatbot*. **Sahabat Layanan** adalah chatbot berbasis LLM (Gemini) yang menjawab pertanyaan mahasiswa seputar layanan kemahasiswaan berdasarkan dokumen resmi (SOP, petunjuk teknis, pedoman, dan SK), lengkap dengan sumber jawabannya.
 
+- **Mata kuliah:** Sains Data | **Kelompok:** Chatbot-P.kemahasiswaan
 - **Domain:** Layanan Kemahasiswaan
 - **Pengguna:** mahasiswa aktif dan mahasiswa baru
 - **Knowledge base:** 34 dokumen PDF (kode D001 sampai D034): SOP cuti, pindah kuliah, KRS/PKRS, ijazah dan transkrip, magang, MBKM, kerja praktik, seminar, ujian, tugas akhir; Pedoman Akademik 2025; Kalender Akademik 2026-2027; SK Standar Pelayanan 2026; panduan SIPANDU
@@ -82,11 +83,21 @@ API key gratis dapat dibuat di Google AI Studio. Opsional: `GEMINI_EMBED_MODEL=<
 Pengujian mengikuti enam kategori pada petunjuk UAS: Basic Information Query, Contextual Question, Multi-turn Conversation, Ambiguous Question, Out-of-Domain Question, dan Knowledge Limitation. Skenario ditulis di daftar `UJI` (sel 12) dan hasilnya disimpan ke `uji_prompt_<versi>.csv`. Kolom `hasil` dinilai manual (benar/sebagian/salah), lalu direkap per kategori pada sel berikutnya.
 
 ### Ringkasan hasil
-`[isi: tabel rekap per kategori dari sel rekap]`
+| Kategori | Benar / jumlah |
+|---|---|
+| Basic Information Query | 2 / 2 |
+| Contextual Question | 1 / 2 |
+| Multi-turn Conversation | 4 / 6 |
+| Ambiguous Question | 2 / 2 |
+| Out-of-Domain Question | 2 / 2 |
+| Knowledge Limitation | 2 / 2 |
+| **Total** | **13 / 16 (81%)** |
+
+Dokumen acuan ikut terambil pada 10 dari 10 pertanyaan berdokumen pada run terbaru (9 dari 10 pada run sebelumnya). Jawaban diverifikasi manual terhadap isi PDF; tiga jawaban dinilai "sebagian" (baris 3, 6, 9 pada `uji_prompt_v1.csv`). Hasil lengkap per skenario ada di `uji_prompt_v1.csv`.
 
 | Versi prompt | Perubahan | Benar / total |
 |---|---|---|
-| v1 | Prompt awal (alat, sitasi, klarifikasi, penolakan) | `[isi]` |
+| v1 | Prompt awal (alat, sitasi, klarifikasi, penolakan) | 13 / 16 |
 
 ## Pengembangan dari kode awal
 
@@ -111,11 +122,11 @@ Pengujian mengikuti enam kategori pada petunjuk UAS: Basic Information Query, Co
 
 ## Tim
 
-| Nama | Peran |
-|---|---|
-| `[isi]` | `[isi]` |
-| `[isi]` | `[isi]` |
-| `[isi]` | `[isi]` |
+| Nama | NIM | Peran |
+|---|---|---|
+| Dimas Rizqia Hidayat | `[isi]` | `[isi]` |
+| Muhamad Khansa Khalifaturohman | `[isi]` | `[isi]` |
+| Fadhillah Rizqia Arfin | 1237050056 | Chatbot dan antarmuka |
 
 ## Sumber pengetahuan
 
