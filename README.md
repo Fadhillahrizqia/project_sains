@@ -111,7 +111,7 @@ Pengujian dilakukan pada 6 kategori skenario (detail lengkap ada di [uji_prompt_
 
 | Nama | NIM | Peran |
 | :--- | :---: | :--- |
-| Dimas Rizqia Hidayat | 1237050073 | Dataset Scraper |
+| Dimas Rizqia Hidayat | 1237050073 | Dataset Scraper & DevOps |
 | Muhamad Khansa Khalifaturohman | 1247050115 | Tim Pengembang |
 | Fadhillah Rizqia Arfin | 1237050056 | Chatbot & Antarmuka |
 
