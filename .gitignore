@@ -6,10 +6,12 @@
 .vscode/
 __pycache__/
 .ipynb_checkpoints/
+.agents
+.claude
  
 # Data besar dan hasil turunan (dibuat ulang oleh notebook)
 data/
-index/
+raw_data/
  
 # Berkas uji coba lama
 uji_lama.csv
